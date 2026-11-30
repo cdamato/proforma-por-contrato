@@ -115,7 +115,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
 .why[data-tip]{cursor:help}
 .neg-r{color:#EF4444;font-weight:600}
 .stdot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 9px}
-.stdot.r{background:#DC2626}.stdot.y{background:#EAB308}.stdot.a{background:#FDE047;border-radius:2px}
+.stdot.r{background:#DC2626}.stdot.y{background:#EAB308}.stdot.a{background:#EAB308;border-radius:2px}
 .segf{display:inline-flex;background:var(--gray100);border-radius:8px;padding:3px;gap:2px;height:36px;align-items:center}
 .segf button{border:0;background:none;border-radius:6px;padding:0 12px;height:30px;font:inherit;font-size:13px;color:#3F3F46;display:inline-flex;align-items:center;gap:7px}
 .segf button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600;color:var(--fg)}
@@ -142,8 +142,11 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
 .plinks{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;line-height:16px}
 .plink{background:none;border:0;padding:0;font:inherit;color:var(--brand-hover);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
 .bar.two{display:flex}
-.bar-fill.oc{background:#FDE047;border-radius:0}
-.sw.oc{background:#FDE047}
+/* 30/11: amarillo más oscuro del DS (yellow/500) y el relleno como una sola pieza: extremos redondeados, unión recta */
+.fillg{display:flex;height:100%;border-radius:6px;overflow:hidden;flex:none}
+.bar.two .bar-fill{border-radius:0;flex:none;transition:none}
+.bar-fill.oc{background:#EAB308}
+.sw.oc{background:#EAB308}
 .est-big{display:flex;align-items:center;gap:8px;font-size:18px;line-height:28px;font-weight:600}
 .lt .c{height:36px}
 .lt .h{gap:6px}
@@ -613,10 +616,12 @@ const porque = (e,sd,oc=0)=> e==='y' ? `Fuera de contrato ${eur(oc)} y saldo ${e
 // Barra de ejecución: contrato (verde) + fuera de contrato (amarillo). Por encima del 100 %, la escala pasa a lo ejecutado.
 function execBar(t, c, f, label, plain=false){
   const ex = c+f, av = t ? ex/t : 0, w = (x,b)=> b ? Math.max(0,x/b*100) : 0;
-  if (plain && av > 1) return { av, over:0, html:`<div class="bar two" role="img" aria-label="${label} ${pct(av,1)}"><span class="bar-fill" style="width:${w(c,ex)}%"></span><span class="bar-fill oc" style="width:${w(f,ex)}%"></span></div>` };
-  if (av <= 1) return { av, over:0, html:`<div class="bar two" role="img" aria-label="${label} ${pct(av,1)}"><span class="bar-fill" style="width:${w(c,t)}%"></span><span class="bar-fill oc" style="width:${w(f,t)}%"></span></div>` };
+  // El relleno va en una pieza (.fillg) con los dos extremos redondeados; dentro, contrato y fuera de contrato
+  const fill = (scale)=> `<span class="fillg" style="width:${w(ex,scale)}%"><span class="bar-fill" style="width:${w(c,ex)}%"></span><span class="bar-fill oc" style="width:${w(f,ex)}%"></span></span>`;
+  if (plain && av > 1) return { av, over:0, html:`<div class="bar two" role="img" aria-label="${label} ${pct(av,1)}">${fill(ex)}</div>` };
+  if (av <= 1) return { av, over:0, html:`<div class="bar two" role="img" aria-label="${label} ${pct(av,1)}">${fill(t)}</div>` };
   const p = w(t,ex);
-  return { av, over: ex-t, html:`<div class="bar-wrap"><div class="bar two" role="img" aria-label="${label} ${pct(av,1)}"><span class="bar-fill" style="width:${w(c,ex)}%"></span><span class="bar-fill oc" style="width:${w(f,ex)}%"></span><span class="bar-over" style="width:${100-p}%"></span></div><span class="bar-tick" style="left:${p}%"><span>100 %</span></span></div>` };
+  return { av, over: ex-t, html:`<div class="bar-wrap"><div class="bar two" role="img" aria-label="${label} ${pct(av,1)}">${fill(ex)}<span class="bar-over" style="width:${100-p}%"></span></div><span class="bar-tick" style="left:${p}%"><span>100 %</span></span></div>` };
 }
 function contractStats(c, withFuera=false){
   // La fila del contrato y la tarjeta de avance cuentan solo lo contratado; fuera de contrato tiene su propio subtotal.
@@ -1044,6 +1049,8 @@ function renderDetalle(){
 
 function render(){
   renderView();
+  // En el listado el título ya dice «Control de costes»: las migas solo salen dentro de un proveedor
+  $('crumbs').hidden = S.view==='list';
   syncHash();
 }
 function renderView(){
