@@ -98,16 +98,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
 .dlbtn{width:32px;height:32px;border:0;background:none;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#3F3F46}
 .dlbtn:hover{background:var(--gray100)}
 .lt{min-width:1150px}
-/* Tarea 2 · quién se ha pasado: fila tintada por estado, sin franja (Pin0: red fuera de margen, orange superado; cifras en fg/error y fg/warning; fuera de contrato en yellow/solid) */
-.lrow.st-r .c{background:#FEF2F2}.lrow.st-o .c{background:#FFF7ED}.lrow.st-y .c{background:#FEFCE8}
-.lrow.st-r:hover .c{background:#FEE2E2}.lrow.st-o:hover .c{background:#FFEDD5}.lrow.st-y:hover .c{background:#FEF9C3}
+/* Tarea 2 · quién se ha pasado: fila tintada por estado, sin franja. Ronda 7 (Pol, 30/11): dos colores de Pin0, red «Se ha pasado» y yellow «En riesgo»; cifras en fg/error; fuera de contrato en yellow/solid */
+.lrow.st-r .c{background:#FEF2F2}.lrow.st-y .c{background:#FEFCE8}
+.lrow.st-r:hover .c{background:#FEE2E2}.lrow.st-y:hover .c{background:#FEF9C3}
 .lt .lrow .c{height:auto;min-height:36px}
 .lt .c.two{height:auto;min-height:36px;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:6px;gap:2px}
 .why{display:flex;align-items:center;gap:6px;font-size:12px;line-height:16px}
-.why.r{color:#991919}.why.o{color:#92310A}.why.y{color:#854D0E}.why.g{color:var(--muted)}
-.neg-r{color:#EF4444;font-weight:600}.neg-o{color:#EA580C;font-weight:600}
+.why.r{color:#991919}.why.y{color:#854D0E}.why.g{color:var(--muted)}
+.why b{font-weight:600}
+.why[data-tip]{cursor:help}
+.neg-r{color:#EF4444;font-weight:600}
 .stdot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 9px}
-.stdot.ro{background:linear-gradient(90deg,#DC2626 50%,#EA580C 50%)}.stdot.r{background:#DC2626}.stdot.o{background:#EA580C}.stdot.y{background:#EAB308}.stdot.a{background:#FDE047;border-radius:2px}
+.stdot.r{background:#DC2626}.stdot.y{background:#EAB308}.stdot.a{background:#FDE047;border-radius:2px}
 .segf{display:inline-flex;background:var(--gray100);border-radius:8px;padding:3px;gap:2px;height:36px;align-items:center}
 .segf button{border:0;background:none;border-radius:6px;padding:0 12px;height:30px;font:inherit;font-size:13px;color:#3F3F46;display:inline-flex;align-items:center;gap:7px}
 .segf button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600;color:var(--fg)}
@@ -119,14 +121,17 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
 .cards.c4{grid-template-columns:1fr 1fr 1fr 1.4fr;gap:16px}
 /* Estado dentro de la tarjeta de saldo: Badge subtle del DS, solo si se ha pasado */
 .stbadge{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;line-height:16px;font-weight:500;border-radius:6px;padding:2px 8px}
-.stbadge.o{background:#FFEDD5;color:#92310A}.stbadge.r{background:#FEE2E2;color:#991919}.stbadge.y{background:#FEF9C3;color:#713F12}
-/* Ejecución por encima del 100 %: la barra llega a lo ejecutado, una raya marca el 100 % y lo que sobra va rayado en naranja */
+.stbadge.r{background:#FEE2E2;color:#991919}.stbadge.y{background:#FEF9C3;color:#713F12}
+.stbadge.lq{background:var(--gray100);color:#52525B}
+#k-est{display:grid;gap:4px}#k-est:empty{display:none}#k-est .stbadge{justify-self:start}
+.lqb{display:inline-flex;align-items:center;font-size:12px;line-height:16px;font-weight:500;border-radius:6px;padding:2px 6px;background:var(--gray100);color:#52525B;margin-left:8px}
+/* Ejecución por encima del 100 %: la barra llega a lo ejecutado, una raya marca el 100 % y lo que sobra va rayado en rojo (ronda 7: solo rojo y amarillo) */
 .bar-wrap{position:relative;padding-top:18px}
 .bar.two{position:relative}
-.bar-over{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,rgba(234,88,12,.6) 0 4px,rgba(234,88,12,0) 4px 8px)}
+.bar-over{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,rgba(220,38,38,.6) 0 4px,rgba(220,38,38,0) 4px 8px)}
 .bar-tick{position:absolute;top:2px;bottom:-4px;width:2px;margin-left:-1px;background:var(--fg)}
 .bar-tick span{position:absolute;top:-2px;left:50%;transform:translate(-50%,-100%);font-size:11px;line-height:14px;font-weight:600;white-space:nowrap}
-.sw.ov{background:repeating-linear-gradient(135deg,#EA580C 0 2px,#fff 2px 4px);outline:1px solid #EA580C}
+.sw.ov{background:repeating-linear-gradient(135deg,#DC2626 0 2px,#fff 2px 4px);outline:1px solid #DC2626}
 .big.neg{color:#EF4444}
 .plinks{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;line-height:16px}
 .plink{background:none;border:0;padding:0;font:inherit;color:var(--brand-hover);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
@@ -438,8 +443,13 @@ const CONTRACTS = [
     P(['—','m2','Montaje BLOQUE 1',2.35,3235.95,...Z]),
     P(['—','m2','Desmontaje BLOQUE 1',1.3,1790.1,...Z]),
     P(['—','m2','Transporte de entrega BLOQUE 1',0.75,1032.75,...Z]),
-    P(['—','m2','Transporte de retirada BLOQUE 1',0.75,1032.75,...Z])]}
+    P(['—','m2','Transporte de retirada BLOQUE 1',0.75,1032.75,...Z])]},
+  // Ronda 7 (Pol, 30/11): un contrato liquidado queda fuera de la lógica de estados aunque esté por encima de lo contratado
+  {code:'HC-26150019', note:'Vallado provisional', liq:'30/06/2026', rows:[
+    P(['VAL001','ml','Vallado provisional de obra con malla electrosoldada y bases de hormigón',10,1200,138,138,0,1380,1380,0,6])]}
 ];
+// Contratos vivos: los que cuentan para el estado, las tarjetas y el listado de Control de costes
+const vivos = ()=> CONTRACTS.filter(c=>!c.liq);
 let nextId = 1;
 // Las líneas fuera de contrato siempre tienen contrato: por defecto el primero (como hoy). "Por revisar" = aún con el contrato por defecto sin confirmar.
 const F = (a)=>Object.assign(P(a), {id: nextId++, contract: CONTRACTS[0].code, reviewed: false, checked: false});
@@ -534,14 +544,16 @@ const measured = ()=> CONTRACTS.filter(hasMed);
 // Estado del proveedor (regla oficial por proveedor: hasta 3000 € por encima del saldo; «a punto» = 10 %, hipótesis pendiente de OPS)
 // El margen lo fija negocio; 3000 € es el valor de ejemplo.
 const MARGEN = 3000;
-const EST = {r:'Fuera de margen', o:'Superado', y:'En riesgo'};
+const EST = {r:'Se ha pasado', y:'En riesgo'};
 // sd = saldo disponible (ya resta el fuera de contrato); oc = fuera de contrato del proveedor.
 // «En riesgo»: aún no se ha pasado, pero su fuera de contrato supera el saldo que le queda.
-const estado = (sd,oc=0)=> sd < -MARGEN ? 'r' : sd < 0 ? 'o' : (oc > 0 && oc > sd) ? 'y' : '';
-const porque = (e,sd,oc=0)=> e==='o' ? `le quedan ${eur(sd+MARGEN)} de margen` : e==='r' ? `${eur(-(sd+MARGEN))} por encima del margen` : e==='y' ? `fuera de contrato ${eur(oc)} y saldo ${eur(sd)}` : '';
+// Ronda 7: «Superado» y «Fuera de margen» son un solo estado; si queda margen o no se explica en el porqué (tooltip)
+const estado = (sd,oc=0)=> sd < 0 ? 'r' : (oc > 0 && oc > sd) ? 'y' : '';
+const porque = (e,sd,oc=0)=> e==='r' ? (sd < -MARGEN ? `Fuera del margen: ${eur(-(sd+MARGEN))} por encima` : `Dentro del margen: le quedan ${eur(sd+MARGEN)}`) : e==='y' ? `Fuera de contrato ${eur(oc)} y saldo ${eur(sd)}` : '';
 // Barra de ejecución: contrato (verde) + fuera de contrato (amarillo). Por encima del 100 %, la escala pasa a lo ejecutado.
-function execBar(t, c, f, label){
+function execBar(t, c, f, label, plain=false){
   const ex = c+f, av = t ? ex/t : 0, w = (x,b)=> b ? Math.max(0,x/b*100) : 0;
+  if (plain && av > 1) return { av, over:0, html:`<div class="bar two" role="img" aria-label="${label} ${pct(av,1)}"><span class="bar-fill" style="width:${w(c,ex)}%"></span><span class="bar-fill oc" style="width:${w(f,ex)}%"></span></div>` };
   if (av <= 1) return { av, over:0, html:`<div class="bar two" role="img" aria-label="${label} ${pct(av,1)}"><span class="bar-fill" style="width:${w(c,t)}%"></span><span class="bar-fill oc" style="width:${w(f,t)}%"></span></div>` };
   const p = w(t,ex);
   return { av, over: ex-t, html:`<div class="bar-wrap"><div class="bar two" role="img" aria-label="${label} ${pct(av,1)}"><span class="bar-fill" style="width:${w(c,ex)}%"></span><span class="bar-fill oc" style="width:${w(f,ex)}%"></span><span class="bar-over" style="width:${100-p}%"></span></div><span class="bar-tick" style="left:${p}%"><span>100 %</span></span></div>` };
@@ -570,9 +582,9 @@ const IC = {
 function renderCards(){
   let total, origen, help, fz;
   if (S.filter==='all'){
-    total = CONTRACTS.reduce((a,c)=>a+sum(c.rows,'imp'),0);
-    origen = CONTRACTS.reduce((a,c)=>a+sum(c.rows,'ito'),0);
-    help = `${CONTRACTS.length} contratos · ${CONTRACTS.reduce((a,c)=>a+c.rows.length,0)} partidas`;
+    total = vivos().reduce((a,c)=>a+sum(c.rows,'imp'),0);
+    origen = vivos().reduce((a,c)=>a+sum(c.rows,'ito'),0);
+    help = `${vivos().length} contratos · ${vivos().reduce((a,c)=>a+c.rows.length,0)} partidas`;
     fz = FUERA;
   } else {
     const c = visibleContracts()[0], st = contractStats(c);
@@ -582,16 +594,20 @@ function renderCards(){
   // El fuera de contrato suma a la ejecución y resta del saldo, pero no al total contratado (Pol, 27/11)
   const oc = sum(fz,'ito'), saldo = total-origen-oc;
   // Estado: siempre del proveedor (la regla es por proveedor), con lo contratado y lo fuera de contrato
-  const pT = CONTRACTS.reduce((a,c)=>a+sum(c.rows,'imp'),0), pOC = sum(FUERA,'ito'), pO = CONTRACTS.reduce((a,c)=>a+sum(c.rows,'ito'),0) + pOC, pS = pT-pO, e = estado(pS,pOC);
-  // El estado va dentro de la tarjeta de saldo: Superado, Fuera de margen o En riesgo
-  $('k-est').innerHTML = e ? `<span class="stbadge ${e}"><span class="stdot ${e}"></span>${EST[e]} · ${porque(e,pS,pOC)}</span>` : '';
-  $('k-sa').className = 'big num' + (e==='r'||e==='o' ? ' neg-'+e : '');
+  // Los contratos liquidados no cuentan para el estado (ronda 7)
+  const pT = vivos().reduce((a,c)=>a+sum(c.rows,'imp'),0), pOC = sum(FUERA,'ito'), pO = vivos().reduce((a,c)=>a+sum(c.rows,'ito'),0) + pOC, pS = pT-pO, e = estado(pS,pOC);
+  const selC = S.filter==='all' ? null : visibleContracts()[0], isL = !!(selC && selC.liq);
+  // El estado va dentro de la tarjeta de saldo: la etiqueta y, debajo, el porqué (aquí hay sitio, sin tooltip)
+  $('k-est').innerHTML = isL ? `<span class="stbadge lq">Liquidado el ${selC.liq}</span><span class="help">No cuenta para el estado del proveedor</span>`
+    : e ? `<span class="stbadge ${e}"><span class="stdot ${e}"></span>${EST[e]}</span><span class="help">${porque(e,pS,pOC)}</span>` : '';
+  $('k-sa').className = 'big num' + (e==='r' && !isL ? ' neg-r' : '');
   const per = (S.filter==='all' ? CONTRACTS.reduce((a,c)=>a+sum(c.rows,'imes'),0) : contractStats(visibleContracts()[0]).imes) + sum(fz,'imes');
   $('k-per').textContent = eur(per); $('k-per-help').textContent = curP().name;
-  $('k-sa').textContent = eur(saldo); $('k-total-help').textContent = `Total contratado: ${eur(total)}`;
+  const nLiq = CONTRACTS.length - vivos().length;
+  $('k-sa').textContent = eur(saldo); $('k-total-help').textContent = `Total contratado: ${eur(total)}` + (S.filter==='all' && nLiq ? ` · sin ${nLiq===1?'el contrato liquidado':nLiq+' contratos liquidados'}` : '');
   $('k-oc').textContent = eur(oc); $('k-oc-help').textContent = fz.length ? `· ${fz.length} ${fz.length===1?'línea':'líneas'}` : '';
-  const xb = execBar(total, origen, oc, 'Ejecución de contrato');
-  $('k-av').textContent = pct(xb.av); $('k-av').className = 'big num' + (xb.over && (e==='r'||e==='o') ? ' neg-'+e : xb.over ? ' neg-o' : ''); $('k-or').textContent = eur(origen);
+  const xb = execBar(total, origen, oc, 'Ejecución de contrato', isL);
+  $('k-av').textContent = pct(xb.av); $('k-av').className = 'big num' + (xb.over ? ' neg-r' : ''); $('k-or').textContent = eur(origen);
   $('k-bar-wrap').innerHTML = xb.html;
   $('k-ov').hidden = !xb.over; $('k-ov-n').textContent = eur(xb.over);
   const liq = $('k-liq');
@@ -626,7 +642,8 @@ function renderTable(){
     tImp += st.imp; tTO += sum(c.rows,'ito'); tAnt += sum(c.rows,'iant'); tMes += sum(c.rows,'imes');
     if (S.q && !rows.length) continue;
     const extra = '';
-    t.push(`<div class="g parent"><span class="c sk sk0" style="padding:0 4px"><button class="tog" type="button" data-act="toggle" data-code="${c.code}" aria-expanded="${open}" aria-label="${open?'Plegar':'Desplegar'} ${c.code}">${IC.chev(open)}</button></span><span class="c sk sk1"><a class="clink" href="#contrato" data-act="contrato" data-code="${c.code}" title="Abrir el contrato ${c.code}">${c.code}${IC.out}</a></span><span class="c"></span><span class="c meta sk sk2 spill"><span class="t">${c.rows.length} partidas · avance ${pct(st.av,1)} · saldo ${eur(st.saldo)}${extra}</span></span><span class="c" style="grid-column:5/8"></span><span class="c e nb">${eur(st.imp)}</span><span class="gap"></span>${dashMed}<span class="gap"></span><span class="c e">${eur(st.ito)}</span><span class="c e">${eur(st.iant)}</span><span class="c e nb">${eur(st.imes)}</span></div>`);
+    const meta = c.liq ? `<span class="lqb" style="margin:0 8px 0 0">Liquidado</span>${c.rows.length} ${c.rows.length===1?'partida':'partidas'} · el ${c.liq} · no cuenta para el estado` : `${c.rows.length} partidas · avance ${pct(st.av,1)} · saldo ${eur(st.saldo)}${extra}`;
+    t.push(`<div class="g parent"><span class="c sk sk0" style="padding:0 4px"><button class="tog" type="button" data-act="toggle" data-code="${c.code}" aria-expanded="${open}" aria-label="${open?'Plegar':'Desplegar'} ${c.code}">${IC.chev(open)}</button></span><span class="c sk sk1"><a class="clink" href="#contrato" data-act="contrato" data-code="${c.code}" title="Abrir el contrato ${c.code}">${c.code}${IC.out}</a></span><span class="c"></span><span class="c meta sk sk2 spill"><span class="t">${meta}</span></span><span class="c" style="grid-column:5/8"></span><span class="c e nb">${eur(st.imp)}</span><span class="gap"></span>${dashMed}<span class="gap"></span><span class="c e">${eur(st.ito)}</span><span class="c e">${eur(st.iant)}</span><span class="c e nb">${eur(st.imes)}</span></div>`);
     if (open) for (const r of rows)
       t.push(`<div class="g"><span class="c guide sk sk0"><i></i></span><span class="c sk sk1"><span class="idc" title="Código de la partida">${esc(r.cod)}</span></span><span class="c"><abbr title="Coste indirecto" style="text-decoration:none">${r.cc}</abbr></span><span class="c cc2 sk sk2"><span class="t cpt">${esc(r.con)}</span></span><span class="c e">${qty(r.cant)}</span><span class="c">${esc(r.ud)}</span><span class="c e">${eurPU(r.pu)}</span><span class="c e nb">${eur(r.imp)}</span><span class="gap"></span>${nums(r)}</div>`);
   }
@@ -687,7 +704,7 @@ function menuHTML(){
     // Mismo recuento que el menú de Exportar: al filtrar un contrato se ven también sus partidas fuera de contrato
     const cnt = (n,nf)=> `${n+nf} partidas${nf?` (${nf} fuera de contrato)`:''}`;
     const own = CONTRACTS.reduce((a,c)=>a+c.rows.length,0);
-    const opts = [['all','Todos los contratos',`${CONTRACTS.length} contratos · ${cnt(own, FUERA.length)}`]].concat(CONTRACTS.map(c=>[c.code,c.code,cnt(c.rows.length, FUERA.filter(f=>f.contract===c.code).length)]));
+    const opts = [['all','Todos los contratos',`${CONTRACTS.length} contratos · ${cnt(own, FUERA.length)}`]].concat(CONTRACTS.map(c=>[c.code,c.code,cnt(c.rows.length, FUERA.filter(f=>f.contract===c.code).length)+(c.liq?' · liquidado':'')]));
     return opts.map(([v,l,s])=>`<button class="mi ${S.filter===v?'on':''}" type="button" role="option" aria-selected="${S.filter===v}" data-act="setfilter" data-v="${v}"><span>${l}</span><small>${s}</small></button>`).join('');
   }
   if (m==='dl'){
@@ -697,12 +714,12 @@ function menuHTML(){
   }
   if (m==='bulkassign'){
     const sel = FUERA.filter(x=>x.checked);
-    return `<div class="mh">Asignar ${sel.length===1?'la línea':'las '+sel.length+' líneas'} a</div>` + CONTRACTS.map(c=>{ const all = sel.length && sel.every(x=>x.contract===c.code);
+    return `<div class="mh">Asignar ${sel.length===1?'la línea':'las '+sel.length+' líneas'} a</div>` + vivos().map(c=>{ const all = sel.length && sel.every(x=>x.contract===c.code);
       return `<button class="mi ${all?'on':''}" type="button" role="option" aria-selected="${all}" data-act="setbulk" data-v="${c.code}"><span>${c.code}</span><small>${c.rows.length} partidas · ${c.note}</small></button>`; }).join('');
   }
   const [kind, idStr] = m.split('-'); const f = FUERA.find(x=>x.id===Number(idStr)); if (!f) return '';
   if (kind==='assign'){
-    return CONTRACTS.map(c=>`<button class="mi ${f.contract===c.code?'on':''}" type="button" role="option" aria-selected="${f.contract===c.code}" data-act="setassign" data-id="${f.id}" data-v="${c.code}"><span>${c.code}</span><small>${c.rows.length} partidas · ${c.note}</small></button>`).join('');
+    return vivos().map(c=>`<button class="mi ${f.contract===c.code?'on':''}" type="button" role="option" aria-selected="${f.contract===c.code}" data-act="setassign" data-id="${f.id}" data-v="${c.code}"><span>${c.code}</span><small>${c.rows.length} partidas · ${c.note}</small></button>`).join('');
   }
   if (kind==='cc') return `<button class="mi row ${f.cc==='—'?'on':''}" type="button" role="option" aria-selected="${f.cc==='—'}" data-act="setcc" data-id="${f.id}" data-v="—"><span>—</span></button><div class="sep"></div>` + CCS.map(([k,n])=>`<button class="mi row ${f.cc===k?'on':''}" type="button" role="option" aria-selected="${f.cc===k}" data-act="setcc" data-id="${f.id}" data-v="${k}"><span>${n}</span>${f.cc===k?IC.check:''}</button>`).join('');
   return '';
@@ -739,13 +756,14 @@ function renderActionbar(){
 }
 function providerRows(){
   applyPeriod();
-  const tot = CONTRACTS.reduce((a,c)=>a+sum(c.rows,'imp'),0);
-  const org = CONTRACTS.reduce((a,c)=>a+sum(c.rows,'ito'),0) + sum(FUERA,'ito');
-  const mes = CONTRACTS.reduce((a,c)=>a+sum(c.rows,'imes'),0) + sum(FUERA,'imes');
+  // En el listado de Control de costes solo cuentan los contratos vivos (ronda 7: los liquidados no hacen ruido)
+  const tot = vivos().reduce((a,c)=>a+sum(c.rows,'imp'),0);
+  const org = vivos().reduce((a,c)=>a+sum(c.rows,'ito'),0) + sum(FUERA,'ito');
+  const mes = vivos().reduce((a,c)=>a+sum(c.rows,'imes'),0) + sum(FUERA,'imes');
   const m = S.period, h = (n,x)=> HIST[n] ? (HIST[n][x]||0) : 0;
   return PROVIDERS.map(([n,k,t,o])=> n
     ? {name:n, n:k, total:t, org: HIST[n] ? h(n,m) : (m===9 ? o : 0), mes: HIST[n] ? h(n,m)-h(n,m-1) : 0, acme:false}
-    : {name:PROVIDER, n:k, total:tot, org, mes, acme:true});
+    : {name:PROVIDER, n:vivos().length, total:tot, org, mes, acme:true});
 }
 const DLICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
 const SORTICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>`;
@@ -762,24 +780,24 @@ function renderList(){
   $('l-empty-t').textContent = 'Sin proformas en ' + curP().name.toLowerCase();
   // Estado y fuera de contrato de cada proveedor
   all.forEach(r=>{ r.oc = r.acme ? sum(FUERA,'ito') : 0; r.s = r.total-r.org; r.e = estado(r.s, r.oc); });
-  const over = all.filter(r=>r.e==='r'||r.e==='o'), nR = all.filter(r=>r.e==='r').length, nO = all.filter(r=>r.e==='o').length, ocAll = sum(all,'oc'), ocN = all.filter(r=>r.oc).length;
-  // Cabecera: informa; cada estado lleva a su vista de la tabla.
-  const vlink = (v,n,t)=> n ? `<button class="plink" type="button" data-act="lstate" data-v="${v}" data-scroll="1">${n} ${t}</button>` : '';
+  const over = all.filter(r=>r.e==='r'), nR = over.length, ocAll = sum(all,'oc'), ocN = all.filter(r=>r.oc).length;
+  // Cabecera: informa; «Ver» lleva a la vista «Se han pasado» (ronda 7: una sola vista)
   const card1 = over.length
-    ? `<div class="card"><span class="lbl">Por encima del saldo</span><span class="big num neg">${eur(sum(over,'s'))}</span><span class="help">${[vlink('r',nR,'fuera de margen'),vlink('o',nO,nO===1?'superado':'superados')].filter(Boolean).join(' · ')}</span></div>`
+    ? `<div class="card"><span class="lbl">Por encima del saldo</span><span class="big num neg">${eur(sum(over,'s'))}</span><span class="help">${nR} ${nR===1?'proveedor':'proveedores'} · <button class="plink" type="button" data-act="lstate" data-v="r" data-scroll="1">Ver</button></span></div>`
     : `<div class="card"><span class="lbl">Por encima del saldo</span><span class="big num">${eur(0)}</span><span class="help">Ningún proveedor se ha pasado</span></div>`;
   const xb = execBar(projTotal, org-ocAll, ocAll, 'Ejecución de contrato');
   $('l-cards').innerHTML = card1 +
     `<div class="card"><span class="lbl">Proformado del periodo</span><span class="big num">${eur(sum(all,'mes'))}</span><span class="help">${curP().name}</span></div>` +
     `<div class="card"><span class="lbl">Saldo disponible</span><span class="big num">${eur(projTotal-org)}</span><span class="help">Total contratado: ${eur(projTotal)}</span></div>` +
-    `<div class="card"><div class="avance-top"><span class="lbl">Ejecución de contrato</span><span class="big num${xb.over?' neg-o':''}">${pct(av,1)}</span></div>${xb.html}<div class="legend"><span class="lg"><span class="sw" aria-hidden="true"></span><span class="lbl">Contrato</span><b class="num">${eur(org-ocAll)}</b></span><span class="lg"><span class="sw oc" aria-hidden="true"></span><span class="lbl">Fuera de contrato</span><b class="num">${eur(ocAll)}</b>${ocN?`<span class="lbl">· ${ocN} ${ocN===1?'proveedor':'proveedores'}</span>`:''}</span>${xb.over?`<span class="lg"><span class="sw ov" aria-hidden="true"></span><span class="lbl">Por encima del contrato</span><b class="num">${eur(xb.over)}</b></span>`:''}</div></div>`;
-  // Barra: un segmentado de vistas, una por estado (ronda 6). «En riesgo» no tiene vista propia: sale en «Con fuera de contrato».
-  $('l-filters').innerHTML = `<span class="segf" role="group" aria-label="Vista"><button type="button" data-act="lstate" data-v="all" aria-pressed="${S.lstate==='all'}">Todos <b>${all.length}</b></button><button type="button" data-act="lstate" data-v="r" aria-pressed="${S.lstate==='r'}" ${nR?'':'disabled'}><span class="stdot r"></span>Fuera de margen <b>${nR}</b></button><button type="button" data-act="lstate" data-v="o" aria-pressed="${S.lstate==='o'}" ${nO?'':'disabled'}><span class="stdot o"></span>Superado <b>${nO}</b></button><button type="button" data-act="lstate" data-v="oc" aria-pressed="${S.lstate==='oc'}" ${ocN?'':'disabled'}><span class="stdot a"></span>Con fuera de contrato <b>${ocN}</b></button></span>`;
+    `<div class="card"><div class="avance-top"><span class="lbl">Ejecución de contrato</span><span class="big num${xb.over?' neg-r':''}">${pct(av,1)}</span></div>${xb.html}<div class="legend"><span class="lg"><span class="sw" aria-hidden="true"></span><span class="lbl">Contrato</span><b class="num">${eur(org-ocAll)}</b></span><span class="lg"><span class="sw oc" aria-hidden="true"></span><span class="lbl">Fuera de contrato</span><b class="num">${eur(ocAll)}</b>${ocN?`<span class="lbl">· ${ocN} ${ocN===1?'proveedor':'proveedores'}</span>`:''}</span>${xb.over?`<span class="lg"><span class="sw ov" aria-hidden="true"></span><span class="lbl">Por encima del contrato</span><b class="num">${eur(xb.over)}</b></span>`:''}</div></div>`;
+  // Barra: un segmentado de vistas (ronda 7): Todos · Se han pasado · Con fuera de contrato. Son filtros: un proveedor puede salir en dos.
+  // «En riesgo» no tiene vista propia: sale en «Con fuera de contrato».
+  $('l-filters').innerHTML = `<span class="segf" role="group" aria-label="Vista"><button type="button" data-act="lstate" data-v="all" aria-pressed="${S.lstate==='all'}">Todos <b>${all.length}</b></button><button type="button" data-act="lstate" data-v="r" aria-pressed="${S.lstate==='r'}" ${nR?'':'disabled'}><span class="stdot r"></span>Se han pasado <b>${nR}</b></button><button type="button" data-act="lstate" data-v="oc" aria-pressed="${S.lstate==='oc'}" ${ocN?'':'disabled'}><span class="stdot a"></span>Con fuera de contrato <b>${ocN}</b></button></span>`;
   const note = $('l-note'); note.hidden = !isPast() || none;
   if (isPast()) note.textContent = `Periodo cerrado: solo aparecen los proveedores con proforma en ${curP().name.toLowerCase()}. Puedes consultarlas y exportarlas, pero no editarlas.`;
   if (S.lq) rows = rows.filter(r=>r.name.toLowerCase().includes(S.lq));
   const loc = S.lstate==='oc';
-  if (S.lstate==='r' || S.lstate==='o') rows = rows.filter(r=>r.e===S.lstate);
+  if (S.lstate==='r') rows = rows.filter(r=>r.e==='r');
   if (loc) rows = rows.filter(r=>r.oc>0);
   $('ltable').classList.toggle('oc', loc);
   const {k,dir} = S.sort;
@@ -794,13 +812,13 @@ function renderList(){
   const t = [`<div class="lg-g" role="row">${th('name','Proveedor')}${th('n','Nº contratos',1)}${th('total','Total contratado',1)}${th('org','Origen proformado',1)}${th('mes',curP().name,1)}${loc?th('oc','Fuera de contrato',1):''}${th('saldo','Saldo disponible',1)}<span class="c h" role="columnheader" aria-label="Descargar"></span></div>`];
   // Contratos por encima dentro de un proveedor en margen (solo hay detalle por contrato de ACME en el prototipo)
   // Con su fuera de contrato asignado, como la ejecución y el saldo de la ficha
-  const pasados = CONTRACTS.filter(c=>contractStats(c,true).saldo<0);
+  const pasados = vivos().filter(c=>contractStats(c,true).saldo<0);
   for (const r of rows){
-    // El contrato pasado se sigue viendo si el proveedor no se ha pasado (sin estado o «En riesgo»)
-    const multi = r.acme && (!r.e || r.e==='y') && pasados.length ? `<span class="why g">${pasados.length} de ${CONTRACTS.length} contratos por encima (${pasados.map(c=>c.code).join(', ')})</span>` : '';
-    const why = r.e ? `<span class="why ${r.e}"><span class="stdot ${r.e}"></span><b>${EST[r.e]}</b> · ${porque(r.e,r.s,r.oc)}</span>` : '';
-    const sub = why + multi;
-    t.push(`<div class="lg-g lrow${r.e?' st-'+r.e:''}" role="row" data-act="openprov" data-name="${esc(r.name)}"><span class="c${sub?' two':''}"><button class="provlink" type="button" data-act="openprov" data-name="${esc(r.name)}">${esc(r.name)}</button>${sub}</span><span class="c e">${r.n}</span><span class="c e">${eur(r.total)}</span><span class="c e">${eur(r.org)}</span><span class="c e">${eur(r.mes)}</span>${loc?`<span class="c e">${r.oc?eur(r.oc):'—'}</span>`:''}<span class="c e nb"><span class="${r.e==='r'||r.e==='o'?'neg-'+r.e:''}">${eur(r.s)}</span></span><span class="c cen pad0">${hasPf(r)?`<button class="dlbtn" type="button" data-act="dlone" data-name="${esc(r.name)}" data-tip="Descargar proforma" aria-label="Descargar proforma de ${esc(r.name)}">${DLICON}</button>`:''}</span></div>`);
+    // Ronda 7 (4A): dos líneas. Segunda línea: estado y contratos por encima; el porqué, en el tooltip de la etiqueta
+    const overTxt = r.acme && pasados.length ? `${pasados.length} de ${vivos().length} contratos por encima` : '';
+    const sub = r.e ? `<span class="why ${r.e}" tabindex="0" data-tip="${porque(r.e,r.s,r.oc)}"><span class="stdot ${r.e}"></span><b>${EST[r.e]}</b>${overTxt?` · ${overTxt}`:''}</span>`
+      : overTxt ? `<span class="why g" data-tip="${pasados.map(c=>c.code).join(', ')}">${overTxt}</span>` : '';
+    t.push(`<div class="lg-g lrow${r.e?' st-'+r.e:''}" role="row" data-act="openprov" data-name="${esc(r.name)}"><span class="c${sub?' two':''}"><button class="provlink" type="button" data-act="openprov" data-name="${esc(r.name)}">${esc(r.name)}</button>${sub}</span><span class="c e">${r.n}</span><span class="c e">${eur(r.total)}</span><span class="c e">${eur(r.org)}</span><span class="c e">${eur(r.mes)}</span>${loc?`<span class="c e">${r.oc?eur(r.oc):'—'}</span>`:''}<span class="c e nb"><span class="${r.e==='r'?'neg-r':''}">${eur(r.s)}</span></span><span class="c cen pad0">${hasPf(r)?`<button class="dlbtn" type="button" data-act="dlone" data-name="${esc(r.name)}" data-tip="Descargar proforma" aria-label="Descargar proforma de ${esc(r.name)}">${DLICON}</button>`:''}</span></div>`);
   }
   if (!rows.length) t.push(`<div class="lg-g"><div class="empty" style="grid-column:1/-1">Ningún proveedor coincide con la búsqueda.</div></div>`);
   t.push(`<div class="lg-g total" role="row"><span class="c">Total</span><span class="c e">${sum(rows,'n')}</span><span class="c e">${eur(sum(rows,'total'))}</span><span class="c e">${eur(sum(rows,'org'))}</span><span class="c e">${eur(sum(rows,'mes'))}</span>${loc?`<span class="c e">${eur(sum(rows,'oc'))}</span>`:''}<span class="c e nb">${eur(sum(rows,'total')-sum(rows,'org'))}</span><span class="c"></span></div>`);
