@@ -27,6 +27,8 @@ Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya est
   - Fuera de contrato: amarillo («En riesgo») solo si supera el saldo.
 - Filtros sin color: Todos · Exceso · Fuera de contrato. El color va en las filas. Un proveedor puede salir en dos.
 - Tarjeta «Exceso» con «N proveedores · Ver». En la ejecución, lo que pasa del 100 % también se llama «Exceso».
+- Barra de ejecución: contrato en verde y fuera de contrato en `yellow/500` (#EAB308); el relleno es una pieza con los dos extremos redondeados.
+- En el listado no hay migas: «Control de costes» solo en la cabecera. Dentro del proveedor, «Control de costes › proveedor».
 - Columnas: Proveedor, Nº contratos, Total contratado, Origen proformado, **«En septiembre»** (cambia con el periodo), Saldo disponible y descarga. Pendiente validar con usuarios.
 - La tabla cabe en 1366 px: Proveedor es elástica y corta con elipsis (texto entero en el tooltip); las cifras tienen ancho fijo.
 - Descarga: icono PDF por fila (FilePdf de Phosphor), solo si hay proforma, y «Descargar proformas (N)» con lo filtrado. Sin casillas.
