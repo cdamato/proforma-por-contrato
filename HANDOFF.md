@@ -26,6 +26,6 @@ Tarea 2 del Design Roadmap (Epic 3 A). PM: Pol. Estado a 30/11/2026: ronda 7 (co
 ## Pendiente
 
 - **Pol** revisa y valida en su artefacto; mira el alcance con el equipo (primera fase: la tarjeta de ejecución con el fuera de contrato).
-- **Pol con backend:** de dónde sale «liquidado» por contrato. Hoy un contrato solo está firmado o pendiente de cancelación.
+- **Pol con backend:** qué dato marca un contrato como liquidado, para sacarlo del cálculo.
 - **Aparte:** el saldo a 0,000 € en proveedores sin proformas es un fallo de producción, con borrador de Jira en https://claude.ai/artifact/HkHc8WTezqpSrvEyD22xp7
 - **Si se aprueba:** fusionar la rama `propuesta-tarea-2` en `main` y la rama de Figma en el archivo principal.
