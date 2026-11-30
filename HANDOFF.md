@@ -1,11 +1,11 @@
 # HANDOFF · Control de costes, entrega a Pol
 
-Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya está en `main`). PM: Pol. Tech lead: Oscar. Estado a 30/11/2026: aplicado lo de la reunión de traspaso del 30/11, **sin commit ni despliegue** hasta «sube».
+Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya está en `main`). PM: Pol. Tech lead: Oscar. Estado a 30/11/2026: aplicado lo de la reunión de traspaso del 30/11 y desplegado en los dos dominios (commit 1678d22).
 
 ## Dónde está
 
-- **Proto:** rama `entrega-pol` en el worktree `claude files/proforma-propuesta`. Es `propuesta-tarea-2` con `tarea-3-detalle-costes` fusionada (fusión aún sin commit).
-  - Despliegue: `npx vercel --prod --yes --scope cdamato` a proforma-propuesta.vercel.app y también a detalle-costes-propuesta.vercel.app, para que los enlaces que ya tiene Pol enseñen lo mismo.
+- **Proto:** rama `entrega-pol` en el worktree `claude files/proforma-propuesta`. Es `propuesta-tarea-2` con `tarea-3-detalle-costes` fusionada; también en GitHub.
+  - Despliegue a mano: `npx vercel --prod --yes --scope cdamato` desde este worktree (proforma-propuesta.vercel.app). Para detalle-costes-propuesta.vercel.app, el mismo index.html desde una carpeta con el `.vercel` del worktree `detalle-costes-propuesta`. Los dos dominios sirven lo mismo.
   - `main` y proforma-por-contrato.vercel.app siguen sin las tareas 2 y 3 (tag `antes-tarea-2`).
 - **Una URL por pantalla** (la URL sigue a la pestaña y al filtro):
   - `/` listado · `/#exceso` · `/#fuera-de-contrato` · `/#abril` (mes sin proformas)
@@ -41,7 +41,7 @@ Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya est
 
 ## Pendiente
 
-- **Cata:** decir «sube» para hacer commit, desplegar en los dos dominios y mandar las URLs a Pol y Oscar.
+- **Cata:** mandar las URLs a Pol y Oscar.
 - **Pol:**
   - Validar con José (y Joel si se puede) la versión A o B de Detalle costes.
   - Validar con usuarios la columna «En septiembre» y «0 €» frente a «sin rellenar».
