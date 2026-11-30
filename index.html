@@ -60,7 +60,9 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
 .ap-sel:focus{outline:none}
 .ap-sel:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
 /* el selector de periodo mantiene su ancho aunque muestre «—» */
-#per-btn{width:268px;justify-content:flex-start}
+/* 30/11: los iconos no se encogen nunca; el selector crece con su texto */
+button svg,.sel svg,.btn svg{flex-shrink:0}
+#per-btn{min-width:268px;width:auto;justify-content:flex-start;white-space:nowrap}
 #per-btn > svg:last-child{margin-left:auto}
 .tipos{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .tipos .lbl{font-size:12px;margin-right:2px}
