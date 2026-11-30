@@ -9,6 +9,7 @@ Reunión de traspaso (acta y transcripción): https://app.notion.com/p/4285118e0
 - **Proto:** rama `entrega-pol` en el worktree `claude files/proforma-propuesta`. Es `propuesta-tarea-2` con `tarea-3-detalle-costes` fusionada; también en GitHub.
   - Despliegue a mano: `npx vercel --prod --yes --scope cdamato` desde este worktree (proforma-propuesta.vercel.app). Para detalle-costes-propuesta.vercel.app, el mismo index.html desde una carpeta con el `.vercel` del worktree `detalle-costes-propuesta`. Los dos dominios sirven lo mismo.
   - `main` y proforma-por-contrato.vercel.app siguen sin las tareas 2 y 3 (tag `antes-tarea-2`).
+  - Etiqueta `antes-de-dani`: el estado del traspaso (30/11), como en contratacion-v1. Para volver a él: `git checkout antes-de-dani`.
 - **Una URL por pantalla** (la URL sigue a la pestaña y al filtro):
   - `/` listado · `/#exceso` · `/#fuera-de-contrato` · `/#abril` (mes sin proformas)
   - `/#apuntes` · `/#detalle` (versión A) · `/#detalle-agrupar` (versión B)
