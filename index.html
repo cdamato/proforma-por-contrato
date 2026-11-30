@@ -92,12 +92,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
 .wrap{padding:24px 16px 120px}
 
 /* listado de proveedores */
-.lg-g{display:grid;grid-template-columns:minmax(300px,1fr) 120px 170px 170px 170px 170px 52px}
-.lt.oc .lg-g{grid-template-columns:minmax(300px,1fr) 120px 170px 170px 170px 170px 170px 52px}
+/* Reunión 30/11: la tabla cabe en la pantalla. Proveedor es elástica y corta con elipsis; las cifras, ancho fijo */
+.lg-g{display:grid;grid-template-columns:minmax(160px,1fr) 128px repeat(4,172px) 56px}
+.lt.oc .lg-g{grid-template-columns:minmax(160px,1fr) 128px repeat(5,172px) 56px}
+.lt .c:first-child{min-width:0}
+.lt .c.two>*{max-width:100%;min-width:0}
+.why .wt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lt .h .sort{white-space:normal;line-height:16px}.lt .h .sort.e{text-align:right;justify-content:flex-end}
+.lt .c.h{height:auto;min-height:36px;padding-block:6px}
 /* Descarga por fila: IconButton ghost del DS, solo si el proveedor tiene proforma */
 .dlbtn{width:32px;height:32px;border:0;background:none;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#3F3F46}
 .dlbtn:hover{background:var(--gray100)}
-.lt{min-width:1150px}
+.table.lt{min-width:880px}
 /* Tarea 2 · quién se ha pasado: fila tintada por estado, sin franja. Ronda 7 (Pol, 30/11): dos colores de Pin0, red «Se ha pasado» y yellow «En riesgo»; cifras en fg/error; fuera de contrato en yellow/solid */
 .lrow.st-r .c{background:#FEF2F2}.lrow.st-y .c{background:#FEFCE8}
 .lrow.st-r:hover .c{background:#FEE2E2}.lrow.st-y:hover .c{background:#FEF9C3}
@@ -325,6 +331,44 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
   .tb-left .sel{flex:1 1 auto;justify-content:space-between}
   .tb-right{width:100%;justify-content:space-between}
 }
+/* Detalle costes (tarea 3, Epic 4): árbol categoría › proveedor › contrato, desplegado al entrar */
+.dc-bar{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.dc-bar .btn.sq{width:32px;padding:0}
+.dct{border-collapse:separate;border-spacing:0;width:100%;min-width:1700px;font-size:14px}
+.dct th,.dct td{padding:8px 12px;border-bottom:1px solid var(--gray200);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;background:#fff}
+.dct .l{text-align:left}
+/* Columnas fijas a la izquierda: su número y ancho dependen de «Agrupar por» y de «Configurar columnas» (left y width en línea) */
+.dct .lc{position:sticky;z-index:2;overflow:hidden;text-overflow:ellipsis}
+.dct .lc.last{box-shadow:inset -1px 0 0 var(--gray200)}
+/* «Agrupar por» como «Periodo»: etiqueta fuera y el valor en el selector */
+.dc-grp{display:inline-flex;align-items:center;gap:8px}
+.dc-grp[hidden]{display:none}
+.dc-sel{width:180px;justify-content:space-between;font-size:14px;font-weight:400}
+.mi.cbx{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+.mi .cb{width:16px;height:16px;border:1px solid var(--gray300);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff;color:#fff}
+.mi .cb.on{background:#18181B;border-color:#18181B}
+.dct thead th{font-weight:500}
+.dct thead tr.gr th{border:0;padding:0;background:#fff}
+.dct thead tr.gr th.gh{padding:6px 12px;text-align:center;font-weight:500}
+.dct thead tr.gr th.g1{background:#1F2937;color:#fff}
+.dct thead tr.gr th.g2{background:#93AFCF;color:#0F172A}
+.dct thead tr.gr th.g3{background:#B7C9DD;color:#0F172A}
+.dct thead tr.hd th{background:var(--gray50)}
+.dct tr.t1 td{background:var(--gray300);font-weight:600}
+.dct tr.t2 td{background:var(--gray200);font-weight:600}
+.dct tr.cat td{background:var(--gray100);font-weight:500}
+.dct tr.pv td{background:var(--gray50);font-weight:500}
+.dct tr.cat,.dct tr.pv{cursor:pointer}
+.dct tr.pv:hover td,.dct tr.cat:hover td{background:var(--gray200)}
+.dchev{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;background:none;padding:0;margin-right:6px;border-radius:4px;color:var(--fg);vertical-align:middle}
+.dchev:hover{background:var(--gray200)}
+.dct td.l{vertical-align:middle}
+.dct .lv0{padding-left:8px}.dct .lv1{padding-left:38px}.dct .lv2{padding-left:98px}
+.dct .sp{display:inline-block;width:30px}
+.dct .cnt,.dct .ag,.dct .cd{color:var(--muted);font-weight:400}
+.dct tr.trl td{color:var(--muted)}
+.dc-leg{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-left:8px}
+.badge.sm{font-size:12px;line-height:16px;padding:1px 6px;margin-left:8px;vertical-align:1px}
 @media (prefers-reduced-motion:reduce){.bar-fill{transition:none}}
 </style>
 </head>
@@ -335,7 +379,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
 </header>
 <nav class="crumbs" id="crumbs" aria-label="Migas de pan"><button type="button" id="crumb-root" data-act="back">Control de costes</button><svg id="crumb-sep" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span id="crumb-prov" aria-current="page"></span></nav>
 <div class="navrow">
-  <div class="tabs"><button class="tab" type="button" id="tab-proformas" data-act="tabproformas">Proformas</button><button class="tab" type="button" id="tab-apuntes" data-act="tabapuntes">Apuntes contables</button><button class="tab" type="button" data-act="detalle">Detalle costes</button></div>
+  <div class="tabs"><button class="tab" type="button" id="tab-proformas" data-act="tabproformas">Proformas</button><button class="tab" type="button" id="tab-apuntes" data-act="tabapuntes">Apuntes contables</button><button class="tab" type="button" id="tab-detalle" data-act="tabdetalle">Detalle costes</button></div>
   <div class="per">
     <span class="lbl">Periodo</span>
     <button class="sel" type="button" id="per-btn" aria-haspopup="listbox" aria-expanded="false" data-act="periodo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b id="per-label">Septiembre 2026</b><span class="tag" id="per-tag">Actual · abierto</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -355,6 +399,16 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
     </div>
     <p class="ap-count" id="ap-count"></p>
     <div class="tscroll"><table class="ap-table" id="ap-table"></table></div>
+  </div>
+  <div id="v-detalle" hidden>
+    <div class="dc-bar">
+      <button class="btn sq" type="button" id="dc-cols" data-act="dccols" aria-haspopup="menu" aria-expanded="false" aria-label="Configurar columnas" title="Configurar columnas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></button>
+      <span class="dc-grp" id="dc-group-wrap" hidden><span class="lbl" id="dc-group-lbl">Agrupar por</span><button class="btn dc-sel" type="button" id="dc-group" data-act="dcgroup" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="dc-group-lbl dc-group"></button></span>
+      <button class="btn" type="button" id="dc-fold" data-act="dcfold"></button>
+      <span class="dc-leg" id="dc-leg" hidden></span>
+      <button class="btn" type="button" data-act="dcxls" style="margin-left:auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</button>
+    </div>
+    <div class="tscroll" id="dc-scroll"><table class="dct" id="dct"></table></div>
   </div>
   <div id="v-list" hidden>
   <section class="cards c4" id="l-cards" aria-label="Resumen del proyecto"></section>
@@ -376,7 +430,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offse
     <div class="card">
       <div class="avance-top"><span class="lbl">Ejecución de contrato</span><span class="big num" id="k-av"></span></div>
       <div id="k-bar-wrap"></div>
-      <div class="legend"><span class="lg"><span class="sw" aria-hidden="true"></span><span class="lbl">Contrato</span><b class="num" id="k-or"></b></span><span class="lg"><span class="sw oc" aria-hidden="true"></span><span class="lbl">Fuera de contrato</span><b class="num" id="k-oc"></b><span class="lbl" id="k-oc-help"></span></span><span class="lg" id="k-ov" hidden><span class="sw ov" aria-hidden="true"></span><span class="lbl">Por encima del contrato</span><b class="num" id="k-ov-n"></b></span></div>
+      <div class="legend"><span class="lg"><span class="sw" aria-hidden="true"></span><span class="lbl">Contrato</span><b class="num" id="k-or"></b></span><span class="lg"><span class="sw oc" aria-hidden="true"></span><span class="lbl">Fuera de contrato</span><b class="num" id="k-oc"></b><span class="lbl" id="k-oc-help"></span></span><span class="lg" id="k-ov" hidden><span class="sw ov" aria-hidden="true"></span><span class="lbl">Exceso</span><b class="num" id="k-ov-n"></b></span></div>
     </div>
   </section>
 
@@ -507,7 +561,7 @@ const PERIODS = [
   {m:4, name:'Abril 2026', num:0},
   {m:3, name:'Marzo 2026', num:0}
 ];
-const S = { lstate:'all', loc:false, view:'list', tab:'proformas', apAll:false, apProv:'all', apTipo:'todos', sort:{k:'name',dir:1}, lq:'', lsel:new Set(), open:new Set(['HC-26150029']), fueraOpen:true, filter:'all', q:'', liquidated:false, menu:null, anchor:null, period:9 };
+const S = { lstate:'all', loc:false, view:'list', tab:'proformas', apAll:false, apProv:'all', apTipo:'todos', sort:{k:'name',dir:1}, lq:'', lsel:new Set(), open:new Set(['HC-26150029']), fueraOpen:true, filter:'all', q:'', liquidated:false, menu:null, anchor:null, period:9, dcClosed:new Set(), dcVar:'a', dcGroup:'prov', dcHide:new Set(), dcSort:{k:null, dir:1} };
 const curP = ()=>PERIODS.find(p=>p.m===S.period);
 const isPast = ()=>S.period!==9;
 const readOnly = ()=>S.liquidated || isPast();
@@ -544,12 +598,18 @@ const measured = ()=> CONTRACTS.filter(hasMed);
 // Estado del proveedor (regla oficial por proveedor: hasta 3000 € por encima del saldo; «a punto» = 10 %, hipótesis pendiente de OPS)
 // El margen lo fija negocio; 3000 € es el valor de ejemplo.
 const MARGEN = 3000;
-const EST = {r:'Se ha pasado', y:'En riesgo'};
+// Reunión 30/11 (Pol y Oscar): «Se ha pasado» pasa a «Exceso», con la cifra a la vista.
+// Exceso (saldo < 0): amarillo hasta el margen (3000 €), rojo por encima. Fuera de contrato: amarillo («En riesgo») solo si supera el saldo.
+// Códigos: r = exceso fuera del margen · x = exceso dentro del margen · y = en riesgo. El color: r rojo; x e y amarillo.
+const EST = {r:'Exceso', x:'Exceso', y:'En riesgo'};
+const col = e => e==='r' ? 'r' : e ? 'y' : '';
+const isEx = e => e==='r' || e==='x';
 // sd = saldo disponible (ya resta el fuera de contrato); oc = fuera de contrato del proveedor.
 // «En riesgo»: aún no se ha pasado, pero su fuera de contrato supera el saldo que le queda.
 // Ronda 7: «Superado» y «Fuera de margen» son un solo estado; si queda margen o no se explica en el porqué (tooltip)
-const estado = (sd,oc=0)=> sd < 0 ? 'r' : (oc > 0 && oc > sd) ? 'y' : '';
-const porque = (e,sd,oc=0)=> e==='r' ? (sd < -MARGEN ? `Fuera del margen: ${eur(-(sd+MARGEN))} por encima` : `Dentro del margen: le quedan ${eur(sd+MARGEN)}`) : e==='y' ? `Fuera de contrato ${eur(oc)} y saldo ${eur(sd)}` : '';
+const estado = (sd,oc=0)=> sd < 0 ? (sd < -MARGEN ? 'r' : 'x') : (oc > 0 && oc > sd) ? 'y' : '';
+// Con exceso la cifra ya está a la vista; solo «En riesgo» explica el porqué
+const porque = (e,sd,oc=0)=> e==='y' ? `Fuera de contrato ${eur(oc)} y saldo ${eur(sd)}` : '';
 // Barra de ejecución: contrato (verde) + fuera de contrato (amarillo). Por encima del 100 %, la escala pasa a lo ejecutado.
 function execBar(t, c, f, label, plain=false){
   const ex = c+f, av = t ? ex/t : 0, w = (x,b)=> b ? Math.max(0,x/b*100) : 0;
@@ -599,8 +659,8 @@ function renderCards(){
   const selC = S.filter==='all' ? null : visibleContracts()[0], isL = !!(selC && selC.liq);
   // El estado va dentro de la tarjeta de saldo: la etiqueta y, debajo, el porqué (aquí hay sitio, sin tooltip)
   $('k-est').innerHTML = isL ? `<span class="stbadge lq">Liquidado el ${selC.liq}</span><span class="help">No cuenta para el estado del proveedor</span>`
-    : e ? `<span class="stbadge ${e}"><span class="stdot ${e}"></span>${EST[e]}</span><span class="help">${porque(e,pS,pOC)}</span>` : '';
-  $('k-sa').className = 'big num' + (e==='r' && !isL ? ' neg-r' : '');
+    : e ? `<span class="stbadge ${col(e)}"><span class="stdot ${col(e)}"></span>${EST[e]}${isEx(e)?` ${eur(-pS)}`:''}</span>${porque(e,pS,pOC)?`<span class="help">${porque(e,pS,pOC)}</span>`:''}` : '';
+  $('k-sa').className = 'big num' + (isEx(e) && !isL ? ' neg-r' : '');
   const per = (S.filter==='all' ? CONTRACTS.reduce((a,c)=>a+sum(c.rows,'imes'),0) : contractStats(visibleContracts()[0]).imes) + sum(fz,'imes');
   $('k-per').textContent = eur(per); $('k-per-help').textContent = curP().name;
   const nLiq = CONTRACTS.length - vivos().length;
@@ -691,6 +751,11 @@ function renderTable(){
 // ---------- menús flotantes (fixed, fuera del scroll de la tabla) ----------
 function menuHTML(){
   const m = S.menu; if (!m) return '';
+  // Detalle costes, versión B: agrupar las filas por proveedor (árbol) o por contrato (lista)
+  if (m==='dcgroup') return DC_GROUPBY.map(([v,l])=>`<button class="mi row ${S.dcGroup===v?'on':''}" type="button" role="option" aria-selected="${S.dcGroup===v}" data-act="setdcgroup" data-v="${v}"><span>${l}</span>${S.dcGroup===v?CHECK_D:''}</button>`).join('');
+  // Configurar columnas: la agrupación de compra y los grupos de importes se pueden quitar
+  if (m==='dccols') return `<div class="mh">Columnas</div>` + [['ag','Agrupación de compra']].concat(DC_COLGROUPS.map(g=>[g.k,g.h])).map(([v,l])=>{ const on = !S.dcHide.has(v);
+    return `<button class="mi cbx" type="button" role="menuitemcheckbox" aria-checked="${on}" data-act="dccol" data-v="${v}"><span class="cb${on?' on':''}" aria-hidden="true">${on?CHECK_S:''}</span><span>${l}</span></button>`; }).join('');
   if (m==='periodo'){
     const note = (S.tab==='apuntes' && S.apAll) ? `<div class="mi-note">Apuntes: todos los periodos. Elige un mes para volver a filtrar.</div>` : '';
     return note + PERIODS.map(p=>{
@@ -729,6 +794,8 @@ function anchorFor(m){
   if (m==='periodo') return $('per-btn');
   if (m==='dl') return $('dl-btn');
   if (m==='bulkassign') return $('ab-assign');
+  if (m==='dcgroup') return $('dc-group');
+  if (m==='dccols') return $('dc-cols');
   const [kind,id] = m.split('-'); return document.querySelector(`[data-act="${kind}"][data-id="${id}"]`);
 }
 function placeMenu(){
@@ -736,8 +803,8 @@ function placeMenu(){
   if (!S.menu){ fl.hidden = true; fl.className = 'menu'; return; }
   const a = anchorFor(S.menu); if (!a){ S.menu = null; fl.hidden = true; return; }
   fl.className = (S.menu==='dl' || S.menu==='filter') ? 'menu wide' : 'menu';
-  fl.setAttribute('role', S.menu==='dl' ? 'menu' : 'listbox');
-  fl.setAttribute('aria-label', S.menu==='dl' ? 'Exportar un contrato' : 'Opciones');
+  fl.setAttribute('role', (S.menu==='dl' || S.menu==='dccols') ? 'menu' : 'listbox');
+  fl.setAttribute('aria-label', {dl:'Exportar un contrato', dccols:'Configurar columnas', dcgroup:'Agrupar por'}[S.menu] || 'Opciones');
   fl.innerHTML = menuHTML(); fl.hidden = false;
   const r = a.getBoundingClientRect(), w = fl.offsetWidth, h = fl.offsetHeight, vw = innerWidth, vh = innerHeight;
   let left = (S.menu==='dl' || S.menu==='periodo') ? r.right - w : r.left;
@@ -748,6 +815,8 @@ function placeMenu(){
   $('dl-btn').setAttribute('aria-expanded', S.menu==='dl');
   $('per-btn').setAttribute('aria-expanded', S.menu==='periodo');
   $('ab-assign').setAttribute('aria-expanded', S.menu==='bulkassign');
+  $('dc-group').setAttribute('aria-expanded', S.menu==='dcgroup');
+  $('dc-cols').setAttribute('aria-expanded', S.menu==='dccols');
 }
 function renderActionbar(){
   const n = FUERA.filter(f=>f.checked).length;
@@ -766,6 +835,7 @@ function providerRows(){
     : {name:PROVIDER, n:vivos().length, total:tot, org, mes, acme:true});
 }
 const DLICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
+const PDFICON = `<svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z"/></svg>`;
 const SORTICON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>`;
 function renderList(){
   const all = providerRows();
@@ -780,24 +850,24 @@ function renderList(){
   $('l-empty-t').textContent = 'Sin proformas en ' + curP().name.toLowerCase();
   // Estado y fuera de contrato de cada proveedor
   all.forEach(r=>{ r.oc = r.acme ? sum(FUERA,'ito') : 0; r.s = r.total-r.org; r.e = estado(r.s, r.oc); });
-  const over = all.filter(r=>r.e==='r'), nR = over.length, ocAll = sum(all,'oc'), ocN = all.filter(r=>r.oc).length;
-  // Cabecera: informa; «Ver» lleva a la vista «Se han pasado» (ronda 7: una sola vista)
+  const over = all.filter(r=>isEx(r.e)), nR = over.length, ocAll = sum(all,'oc'), ocN = all.filter(r=>r.oc).length;
+  // Cabecera: informa; «Ver» lleva al filtro «Exceso»
   const card1 = over.length
-    ? `<div class="card"><span class="lbl">Por encima del saldo</span><span class="big num neg">${eur(sum(over,'s'))}</span><span class="help">${nR} ${nR===1?'proveedor':'proveedores'} · <button class="plink" type="button" data-act="lstate" data-v="r" data-scroll="1">Ver</button></span></div>`
-    : `<div class="card"><span class="lbl">Por encima del saldo</span><span class="big num">${eur(0)}</span><span class="help">Ningún proveedor se ha pasado</span></div>`;
+    ? `<div class="card"><span class="lbl">Exceso</span><span class="big num neg">${eur(sum(over,'s'))}</span><span class="help">${nR} ${nR===1?'proveedor':'proveedores'} · <button class="plink" type="button" data-act="lstate" data-v="r" data-scroll="1">Ver</button></span></div>`
+    : `<div class="card"><span class="lbl">Exceso</span><span class="big num">${eur(0)}</span><span class="help">Ningún proveedor con exceso</span></div>`;
   const xb = execBar(projTotal, org-ocAll, ocAll, 'Ejecución de contrato');
   $('l-cards').innerHTML = card1 +
     `<div class="card"><span class="lbl">Proformado del periodo</span><span class="big num">${eur(sum(all,'mes'))}</span><span class="help">${curP().name}</span></div>` +
     `<div class="card"><span class="lbl">Saldo disponible</span><span class="big num">${eur(projTotal-org)}</span><span class="help">Total contratado: ${eur(projTotal)}</span></div>` +
-    `<div class="card"><div class="avance-top"><span class="lbl">Ejecución de contrato</span><span class="big num${xb.over?' neg-r':''}">${pct(av,1)}</span></div>${xb.html}<div class="legend"><span class="lg"><span class="sw" aria-hidden="true"></span><span class="lbl">Contrato</span><b class="num">${eur(org-ocAll)}</b></span><span class="lg"><span class="sw oc" aria-hidden="true"></span><span class="lbl">Fuera de contrato</span><b class="num">${eur(ocAll)}</b>${ocN?`<span class="lbl">· ${ocN} ${ocN===1?'proveedor':'proveedores'}</span>`:''}</span>${xb.over?`<span class="lg"><span class="sw ov" aria-hidden="true"></span><span class="lbl">Por encima del contrato</span><b class="num">${eur(xb.over)}</b></span>`:''}</div></div>`;
-  // Barra: un segmentado de vistas (ronda 7): Todos · Se han pasado · Con fuera de contrato. Son filtros: un proveedor puede salir en dos.
-  // «En riesgo» no tiene vista propia: sale en «Con fuera de contrato».
-  $('l-filters').innerHTML = `<span class="segf" role="group" aria-label="Vista"><button type="button" data-act="lstate" data-v="all" aria-pressed="${S.lstate==='all'}">Todos <b>${all.length}</b></button><button type="button" data-act="lstate" data-v="r" aria-pressed="${S.lstate==='r'}" ${nR?'':'disabled'}><span class="stdot r"></span>Se han pasado <b>${nR}</b></button><button type="button" data-act="lstate" data-v="oc" aria-pressed="${S.lstate==='oc'}" ${ocN?'':'disabled'}><span class="stdot a"></span>Con fuera de contrato <b>${ocN}</b></button></span>`;
+    `<div class="card"><div class="avance-top"><span class="lbl">Ejecución de contrato</span><span class="big num${xb.over?' neg-r':''}">${pct(av,1)}</span></div>${xb.html}<div class="legend"><span class="lg"><span class="sw" aria-hidden="true"></span><span class="lbl">Contrato</span><b class="num">${eur(org-ocAll)}</b></span><span class="lg"><span class="sw oc" aria-hidden="true"></span><span class="lbl">Fuera de contrato</span><b class="num">${eur(ocAll)}</b>${ocN?`<span class="lbl">· ${ocN} ${ocN===1?'proveedor':'proveedores'}</span>`:''}</span>${xb.over?`<span class="lg"><span class="sw ov" aria-hidden="true"></span><span class="lbl">Exceso</span><b class="num">${eur(xb.over)}</b></span>`:''}</div></div>`;
+  // Barra: filtros sin color (reunión 30/11): Todos · Exceso · Fuera de contrato. Un proveedor puede salir en dos.
+  // El color va dentro, en las filas. «En riesgo» sale en «Fuera de contrato».
+  $('l-filters').innerHTML = `<span class="segf" role="group" aria-label="Vista"><button type="button" data-act="lstate" data-v="all" aria-pressed="${S.lstate==='all'}">Todos <b>${all.length}</b></button><button type="button" data-act="lstate" data-v="r" aria-pressed="${S.lstate==='r'}" ${nR?'':'disabled'}>Exceso <b>${nR}</b></button><button type="button" data-act="lstate" data-v="oc" aria-pressed="${S.lstate==='oc'}" ${ocN?'':'disabled'}>Fuera de contrato <b>${ocN}</b></button></span>`;
   const note = $('l-note'); note.hidden = !isPast() || none;
   if (isPast()) note.textContent = `Periodo cerrado: solo aparecen los proveedores con proforma en ${curP().name.toLowerCase()}. Puedes consultarlas y exportarlas, pero no editarlas.`;
   if (S.lq) rows = rows.filter(r=>r.name.toLowerCase().includes(S.lq));
   const loc = S.lstate==='oc';
-  if (S.lstate==='r') rows = rows.filter(r=>r.e==='r');
+  if (S.lstate==='r') rows = rows.filter(r=>isEx(r.e));
   if (loc) rows = rows.filter(r=>r.oc>0);
   $('ltable').classList.toggle('oc', loc);
   const {k,dir} = S.sort;
@@ -809,16 +879,17 @@ function renderList(){
   // Descarga: botón por fila si hay proforma, y arriba todas las de la tabla tal como esté filtrada
   const hasPf = r=>r.org>0 || Math.abs(r.mes)>0.0005, nDl = rows.filter(hasPf).length;
   $('l-right').innerHTML = nDl ? `<button class="btn" type="button" data-act="dlall" data-n="${nDl}">${DLICON}Descargar proformas (${nDl})</button>` : '';
-  const t = [`<div class="lg-g" role="row">${th('name','Proveedor')}${th('n','Nº contratos',1)}${th('total','Total contratado',1)}${th('org','Origen proformado',1)}${th('mes',curP().name,1)}${loc?th('oc','Fuera de contrato',1):''}${th('saldo','Saldo disponible',1)}<span class="c h" role="columnheader" aria-label="Descargar"></span></div>`];
+  const t = [`<div class="lg-g" role="row">${th('name','Proveedor')}${th('n','Nº contratos',1)}${th('total','Total contratado',1)}${th('org','Origen proformado',1)}${th('mes','En '+curP().name.replace(/ \d+$/,'').toLowerCase(),1)}${loc?th('oc','Fuera de contrato',1):''}${th('saldo','Saldo disponible',1)}<span class="c h" role="columnheader" aria-label="Descargar"></span></div>`];
   // Contratos por encima dentro de un proveedor en margen (solo hay detalle por contrato de ACME en el prototipo)
   // Con su fuera de contrato asignado, como la ejecución y el saldo de la ficha
   const pasados = vivos().filter(c=>contractStats(c,true).saldo<0);
   for (const r of rows){
-    // Ronda 7 (4A): dos líneas. Segunda línea: estado y contratos por encima; el porqué, en el tooltip de la etiqueta
-    const overTxt = r.acme && pasados.length ? `${pasados.length} de ${vivos().length} contratos por encima` : '';
-    const sub = r.e ? `<span class="why ${r.e}" tabindex="0" data-tip="${porque(r.e,r.s,r.oc)}"><span class="stdot ${r.e}"></span><b>${EST[r.e]}</b>${overTxt?` · ${overTxt}`:''}</span>`
-      : overTxt ? `<span class="why g" data-tip="${pasados.map(c=>c.code).join(', ')}">${overTxt}</span>` : '';
-    t.push(`<div class="lg-g lrow${r.e?' st-'+r.e:''}" role="row" data-act="openprov" data-name="${esc(r.name)}"><span class="c${sub?' two':''}"><button class="provlink" type="button" data-act="openprov" data-name="${esc(r.name)}">${esc(r.name)}</button>${sub}</span><span class="c e">${r.n}</span><span class="c e">${eur(r.total)}</span><span class="c e">${eur(r.org)}</span><span class="c e">${eur(r.mes)}</span>${loc?`<span class="c e">${r.oc?eur(r.oc):'—'}</span>`:''}<span class="c e nb"><span class="${r.e==='r'?'neg-r':''}">${eur(r.s)}</span></span><span class="c cen pad0">${hasPf(r)?`<button class="dlbtn" type="button" data-act="dlone" data-name="${esc(r.name)}" data-tip="Descargar proforma" aria-label="Descargar proforma de ${esc(r.name)}">${DLICON}</button>`:''}</span></div>`);
+    // Dos líneas. Segunda línea: estado con la cifra del exceso y contratos con exceso; «En riesgo» explica el porqué en el tooltip
+    const overTxt = r.acme && pasados.length ? `${pasados.length} de ${vivos().length} contratos con exceso` : '';
+    const why = porque(r.e,r.s,r.oc);
+    const sub = r.e ? `<span class="why ${col(r.e)}"${why?` tabindex="0" data-tip="${why}"`:''}><span class="stdot ${col(r.e)}"></span><span class="wt"><b>${EST[r.e]}</b>${isEx(r.e)?` ${eur(-r.s)}`:''}${overTxt?` · ${overTxt}`:''}</span></span>`
+      : overTxt ? `<span class="why g" data-tip="${pasados.map(c=>c.code).join(', ')}"><span class="wt">${overTxt}</span></span>` : '';
+    t.push(`<div class="lg-g lrow${r.e?' st-'+col(r.e):''}" role="row" data-act="openprov" data-name="${esc(r.name)}"><span class="c${sub?' two':''}"><button class="provlink" type="button" data-act="openprov" data-name="${esc(r.name)}">${esc(r.name)}</button>${sub}</span><span class="c e">${r.n}</span><span class="c e">${eur(r.total)}</span><span class="c e">${eur(r.org)}</span><span class="c e">${eur(r.mes)}</span>${loc?`<span class="c e">${r.oc?eur(r.oc):'—'}</span>`:''}<span class="c e nb"><span class="${isEx(r.e)?'neg-r':''}">${eur(r.s)}</span></span><span class="c cen pad0">${hasPf(r)?`<button class="dlbtn" type="button" data-act="dlone" data-name="${esc(r.name)}" data-tip="Descargar proforma (PDF)" aria-label="Descargar proforma de ${esc(r.name)} en PDF">${PDFICON}</button>`:''}</span></div>`);
   }
   if (!rows.length) t.push(`<div class="lg-g"><div class="empty" style="grid-column:1/-1">Ningún proveedor coincide con la búsqueda.</div></div>`);
   t.push(`<div class="lg-g total" role="row"><span class="c">Total</span><span class="c e">${sum(rows,'n')}</span><span class="c e">${eur(sum(rows,'total'))}</span><span class="c e">${eur(sum(rows,'org'))}</span><span class="c e">${eur(sum(rows,'mes'))}</span>${loc?`<span class="c e">${eur(sum(rows,'oc'))}</span>`:''}<span class="c e nb">${eur(sum(rows,'total')-sum(rows,'org'))}</span><span class="c"></span></div>`);
@@ -846,14 +917,151 @@ function renderApuntes(){
   // Añadir apunte usa el mes de arriba; solo en el periodo abierto
   $('ap-add').disabled = isPast(); $('ap-add').title = isPast() ? `${p.name} está cerrado` : `Se creará en ${p.name.toLowerCase()}`;
 }
-function render(){
+// ===== Detalle costes (tarea 3, Epic 4) =====
+// Una fila por contrato, agrupada por proveedor dentro de cada categoría. Proveedores reales de VELEZ en dev (27/11);
+// ACME sale de sus contratos del prototipo. ini = importe inicial, amp = ampliación, pr/tr = [origen, anterior, periodo].
+const hc = (n)=>'HC-2615'+String(n).padStart(4,'0');
+const DCR = (n,p,ag,ini,pr,tro)=>({code:hc(n),p,ag,ini,amp:0,pr,tr:[tro||0,tro||0,0]});
+const DC_STATIC = [
+  {grp:'CD', name:'1 Coste directo Subcontratas e industriales', rows:[
+    DCR(2,'FRANCISCO TERNERO S.L.',['MOVIMIENTO DE TIERRAS'],33666.74,[33889.74,33889.74,0]),
+    DCR(7,'COMA PROYECTOS MAGINA SL',['BOMBEO HORMIGÓN','ENCOFRADOR','SUMINISTRO ACERO','SUMINISTRO HORMIGÓN'],557686.60,[301118.17,287707.19,13410.98],-42795.44),
+    DCR(45,'ELECTROTEC NERJA SL',['INSTALACIONES'],7647.24,[11133.11,11133.11,0],-15120.48),
+    DCR(63,'ELECTROTEC NERJA SL',['INSTALACIONES'],417324.05,[18495.55,10158.27,8337.28]),
+    DCR(16,'Ifametal S.A.',['MONTAJE ACERO'],81926.56,[93793.47,93793.47,0]),
+    DCR(48,'Ifametal S.A.',['MONTAJE ACERO'],299942.53,[243359.26,206627.84,36731.42])]},
+  {grp:'CD', name:'2 Coste directo Materiales', rows:[
+    DCR(22,'HORMIGONES Y CEMENTOS ANDALUCES SL',['SUMINISTRO HORMIGÓN'],3658.60,[3658.60,3658.60,0]),
+    DCR(77,'HORMIGONES Y CEMENTOS ANDALUCES SL',['SUMINISTRO HORMIGÓN'],24908.15,[18240.30,15112.80,3127.50]),
+    DCR(78,'HORMIGONES Y CEMENTOS ANDALUCES SL',['SUMINISTRO HORMIGÓN'],32465.20,[0,0,0]),
+    DCR(23,'SALTOKI, S.A.',['INSTALACIONES'],50431.01,[21870.44,19020.10,2850.34])]},
+  {grp:'CI', name:'Coste indirecto', rows:[
+    DCR(6,'AMV10 GESTIONES S.L.',['INDIRECTOS'],4700,[3566,3566,0]),
+    DCR(26,'AMV10 GESTIONES S.L.',['INDIRECTOS'],131040,[46746,39312,7434]),
+    'ACME',
+    Object.assign(DCR(7,'COMA PROYECTOS MAGINA SL',[],0,[0,0,0],42795.44),{from:'CD'}),
+    DCR(17,'ELECTROTEC NERJA SL',['INSTALACIONES'],5487.56,[3987.36,3987.36,0],15120.48)]}
+];
+// Contratos de ACME con las cifras del periodo elegido (las mismas que la pestaña Proformas)
+function acmeRows(){
+  applyPeriod();
+  return CONTRACTS.map(c=>{
+    const rs = c.rows.concat(FUERA.filter(f=>f.contract===c.code));
+    const sum = (k)=>rs.reduce((a,r)=>a+r[k],0);
+    return {code:c.code, p:PROVIDER, ag:['ANDAMIOS'], ini:c.rows.reduce((a,r)=>a+r.imp,0), amp:0, pr:[sum('ito'),sum('iant'),sum('imes')], tr:[0,0,0]};
+  });
+}
+function dcData(){
+  const acme = acmeRows();
+  const cats = DC_STATIC.map(c=>({...c, rows:c.rows.flatMap(r=>r==='ACME'?acme:[r])}));
+  return S.view==='list' ? cats : cats.map(c=>({...c, rows:c.rows.filter(r=>r.p===PROVIDER)})).filter(c=>c.rows.length);
+}
+const dcVals = (r)=>[r.ini, r.amp, r.ini+r.amp, ...r.pr, ...r.tr];
+const dcSum = (rows)=>rows.reduce((a,r)=>a.map((x,i)=>x+dcVals(r)[i]), [0,0,0,0,0,0,0,0,0]);
+const dcGroups = (rows)=>{ const m = new Map(); rows.forEach(r=>{ if(!m.has(r.p)) m.set(r.p,[]); m.get(r.p).push(r); }); return [...m].map(([p,rs])=>({p,rs})); };
+function dcKeys(){ return dcData().flatMap(c=>['c|'+c.name].concat(dcGroups(c.rows).map(g=>'p|'+c.name+'|'+g.p))); }
+// Versión B (#detalle-agrupar): «Agrupar por» Proveedor (árbol, como la A) o Contrato (un contrato por fila, ordenado por código)
+const DC_GROUPBY = [['prov','Proveedor'],['contrato','Contrato']];
+const dcByContract = ()=>S.view==='list' && S.dcVar==='b' && S.dcGroup==='contrato';
+// «Plegar todo» pliega los proveedores en el árbol y las categorías en la lista por contrato
+const dcFoldKeys = ()=>dcByContract() ? dcData().map(c=>'c|'+c.name) : dcKeys().filter(k=>k.startsWith('p|'));
+const dcAllOpen = ()=>!dcFoldKeys().some(k=>S.dcClosed.has(k));
+const DC_COLGROUPS = [{k:'g1',cls:'g1',h:'Contrato proveedor',cols:['Importe inicial','Ampliación','Contrato total']},{k:'g2',cls:'g2',h:'Proformas proveedores',cols:['Origen','Anterior','Periodo']},{k:'g3',cls:'g3',h:'Traspaso a CI-CD',cols:['Origen','Anterior','Periodo']}];
+const CHECK_D = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const CHECK_S = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+// Columnas fijas de la izquierda según la vista
+function dcLeft(){
   const list = S.view==='list';
-  const ap = S.tab==='apuntes';
-  $('tab-proformas').setAttribute('aria-current', ap?'false':'page'); $('tab-apuntes').setAttribute('aria-current', ap?'page':'false');
-  if (!ap) $('tab-proformas').setAttribute('aria-current','page');
-  $('v-apuntes').hidden = !ap;
+  const c = dcByContract() ? [{k:'code',h:'Contrato',w:170},{k:'prov',h:'Proveedor',w:340}] : [{k:'tree',h:list?'Proveedor · Contrato':'Contrato',w:420}];
+  if (!S.dcHide.has('ag')) c.push({k:'ag',h:'Agrupación de compra',w:200});
+  let x = 0; return c.map((o,i,a)=>{ const r = {...o, left:x, last:i===a.length-1}; x += o.w; return r; });
+}
+const CHEV_D = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const CHEV_R = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+const CDCI = {CD:'coste directo', CI:'coste indirecto'};
+const trTxt = (a,b)=>`Traspaso de ${CDCI[a]} a ${CDCI[b]}`;
+const TRICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/></svg>';
+// Orden (reunión 30/11: Oscar no lo veía): las cabeceras ordenan como en el listado. Las categorías y los totales no se mueven;
+// se ordenan los proveedores dentro de su categoría y los contratos dentro de su proveedor.
+const dcCmp = (va,vb)=> (typeof va==='string' ? va.localeCompare(vb,'es',{sensitivity:'base'}) : va-vb) * S.dcSort.dir;
+const dcSortRows = (rs)=>{ const k = S.dcSort.k; if (k==null) return rs; return rs.slice().sort((a,b)=> typeof k==='number' ? dcCmp(dcVals(a)[k], dcVals(b)[k]) : k==='name' ? dcCmp(a.p+' '+a.code, b.p+' '+b.code) : dcCmp(a.code, b.code)); };
+const dcSortGroups = (gs)=>{ const k = S.dcSort.k; if (k==null || k==='code') return gs; return gs.slice().sort((a,b)=> typeof k==='number' ? dcCmp(dcSum(a.rs)[k], dcSum(b.rs)[k]) : dcCmp(a.p, b.p)); };
+function renderDetalle(){
+  const list = S.view==='list', cats = dcData(), byC = dcByContract();
+  const sb = (k,label,end)=>{ const on = S.dcSort.k===k; return `<button class="sort${end?' e':''}" type="button" data-act="dcsort" data-k="${k}" ${on?`aria-sort="${S.dcSort.dir>0?'ascending':'descending'}"`:''}>${label}${SORTICON}</button>`; };
+  const lkey = (c)=> c.k==='code' ? 'code' : c.k==='ag' ? null : 'name';
+  const L = dcLeft(), LW = L.reduce((a,c)=>a+c.w,0);
+  const GS = DC_COLGROUPS.map((g,i)=>({...g,i})).filter(g=>!S.dcHide.has(g.k));
+  const idx = GS.flatMap(g=>[g.i*3, g.i*3+1, g.i*3+2]);
+  const tdn = (v)=>idx.map(i=>`<td>${eur(v[i])}</td>`).join('');
+  // La línea de traspaso no es un contrato: sin importes de contrato y con la etiqueta de dónde viene
+  const tdr = (r)=>{ const v = dcVals(r); return r.from ? idx.map(i=>i<3?'<td>—</td>':`<td>${eur(v[i])}</td>`).join('') : tdn(v); };
+  // Celdas fijas: una por columna de la izquierda, o una sola que las abarca todas (filas de total y categoría)
+  const st = (c)=>`left:${c.left}px;width:${c.w}px;min-width:${c.w}px;max-width:${c.w}px`;
+  const lc = (c,inner,cls,tag)=>`<${tag||'td'} class="l lc${c.last?' last':''}${cls?' '+cls:''}" style="${st(c)}">${inner}</${tag||'td'}>`;
+  const span = (inner,cls)=>`<td class="l lc last${cls?' '+cls:''}" colspan="${L.length}" style="left:0;max-width:${LW}px">${inner}</td>`;
+  // Agrupación de compra: la primera y «+N» si hay más (todas en el tooltip). En la de traspaso, «CD → CI» con el texto entero en el tooltip y en la leyenda.
+  const agT = (r,G)=>{ if (r.from) return `<span class="badge sm" style="margin-left:0" data-tip="${esc(trTxt(r.from,G))}" tabindex="0">${r.from} → ${G}</span>`; const t = r.ag[0] + (r.ag.length>1 ? ` +${r.ag.length-1}` : ''); return `<span class="ag"${r.ag.length>1?` data-tip="${esc(r.ag.join(', '))}" tabindex="0"`:''}>${esc(t)}</span>`; };
+  const chev = (k,name)=>{ const o = !S.dcClosed.has(k); return `<button type="button" class="dchev" data-act="dctg" data-k="${esc(k)}" aria-expanded="${o}" aria-label="${o?'Plegar':'Desplegar'} ${esc(name)}">${o?CHEV_D:CHEV_R}</button>`; };
+  // Columnas fijas a la izquierda y, después, los grupos de importes que estén a la vista
+  const cell = (c,r,G,lv)=>c.k==='ag' ? lc(c, agT(r,G)) : c.k==='prov' ? lc(c, esc(r.p)) : lc(c, (lv==='lv1'&&!byC?'<span class="sp"></span>':'')+r.code, lv);
+  let h = `<thead><tr class="gr">${L.map(c=>lc(c,'','', 'th')).join('')}${GS.map(g=>`<th class="gh ${g.cls}" colspan="3">${g.h}</th>`).join('')}</tr>
+    <tr class="hd">${L.map(c=>lc(c, lkey(c) ? sb(lkey(c),c.h) : c.h,'','th')).join('')}${GS.map(g=>g.cols.map((x,j)=>`<th>${sb(g.i*3+j,x,1)}</th>`).join('')).join('')}</tr></thead><tbody>`;
+  h += `<tr class="t1">${span('TOTAL HARD COST + CI')}${tdn(dcSum(cats.flatMap(c=>c.rows)))}</tr>`;
+  ['CD','CI'].forEach(G=>{
+    const cs = cats.filter(c=>c.grp===G); if (!cs.length) return;
+    h += `<tr class="t2">${span('TOTAL '+G)}${tdn(dcSum(cs.flatMap(c=>c.rows)))}</tr>`;
+    cs.forEach(c=>{
+      const ck = 'c|'+c.name, co = !S.dcClosed.has(ck);
+      h += `<tr class="cat" data-act="dctg" data-k="${esc(ck)}">${span(chev(ck,c.name)+esc(c.name),'lv0')}${tdn(dcSum(c.rows))}</tr>`;
+      if (!co) return;
+      // Vista del proveedor: los contratos van directamente bajo su categoría
+      if (!list && !byC){ dcSortRows(c.rows).forEach(r=>{ h += `<tr${r.from?' class="trl"':''}>${L.map(x=>cell(x,r,G,'lv1')).join('')}${tdr(r)}</tr>`; }); return; }
+      // Agrupar por contrato: un contrato por fila bajo su categoría, ordenados por código, y el proveedor en su columna
+      if (byC){ (S.dcSort.k==null ? c.rows.slice().sort((a,b)=>a.code.localeCompare(b.code)) : dcSortRows(c.rows)).forEach(r=>{ h += `<tr${r.from?' class="trl"':''}>${L.map(x=>cell(x,r,G,'lv1')).join('')}${tdr(r)}</tr>`; }); return; }
+      dcSortGroups(dcGroups(c.rows)).forEach(g=>{
+        // Todos los proveedores igual, también con un solo contrato: su fila y los contratos debajo
+        const pk = 'p|'+c.name+'|'+g.p, po = !S.dcClosed.has(pk);
+        h += `<tr class="pv" data-act="dctg" data-k="${esc(pk)}">${L.map(x=>x.k==='tree' ? lc(x, `${chev(pk,g.p)}${esc(g.p)} <span class="cnt">· ${g.rs.length} ${g.rs.length===1?'contrato':'contratos'}</span>`, 'lv1') : lc(x,'')).join('')}${tdn(dcSum(g.rs))}</tr>`;
+        if (po) dcSortRows(g.rs).forEach(r=>{ h += `<tr${r.from?' class="trl"':''}>${L.map(x=>cell(x,r,G,'lv2')).join('')}${tdr(r)}</tr>`; });
+      });
+    });
+  });
+  $('dct').innerHTML = h + '</tbody>';
+  // El ancho mínimo de la tabla sigue a las columnas que quedan
+  $('dct').style.minWidth = (LW + idx.length*120) + 'px';
+  // Leyenda del traspaso, solo si hay alguna línea de traspaso a la vista
+  const tr = cats.find(c=>c.rows.some(r=>r.from));
+  $('dc-leg').hidden = !tr;
+  if (tr){ const r = tr.rows.find(x=>x.from); $('dc-leg').innerHTML = `<span class="badge sm" style="margin-left:0">${r.from} → ${tr.grp}</span>${esc(trTxt(r.from,tr.grp))}`; }
+  // «Agrupar por», solo en la versión B y en la vista general
+  $('dc-group-wrap').hidden = !(list && S.dcVar==='b');
+  $('dc-group').innerHTML = `<span>${DC_GROUPBY.find(g=>g[0]===S.dcGroup)[1]}</span>${CHEV_D}`;
+  // En la vista del proveedor no hay grupos de proveedor que plegar
+  $('dc-fold').hidden = !list;
+  $('dc-fold').textContent = dcAllOpen() ? 'Plegar todo' : 'Desplegar todo';
+}
+
+function render(){
+  renderView();
+  syncHash();
+}
+function renderView(){
+  const list = S.view==='list';
+  const ap = S.tab==='apuntes', dt = S.tab==='detalle';
+  $('tab-proformas').setAttribute('aria-current', !ap&&!dt?'page':'false'); $('tab-apuntes').setAttribute('aria-current', ap?'page':'false'); $('tab-detalle').setAttribute('aria-current', dt?'page':'false');
+  $('v-apuntes').hidden = !ap; $('v-detalle').hidden = !dt;
   // En Apuntes con «todos los periodos», el selector de arriba muestra «—» (sigue activo)
   const perLabel = ()=>{ const p=curP(); const all = ap && S.apAll; $('per-label').textContent = all ? '—' : p.name; $('per-tag').hidden = all; if (all) $('per-btn').title = 'Todos los periodos activo en Apuntes'; else $('per-btn').removeAttribute('title'); $('per-tag').textContent = p.m===9 ? 'Actual · abierto' : 'Cerrado'; };
+  if (dt){
+    $('v-list').hidden = true; $('content').hidden = true; $('empty').hidden = true; $('actionbar').hidden = true;
+    $('crumb-root').hidden = list; $('crumb-sep').style.display = list ? 'none' : '';
+    $('crumb-prov').textContent = list ? 'Control de costes' : PROVIDER;
+    $('prov-name').textContent = list ? 'Control de costes' : PROVIDER;
+    $('close-per').hidden = true;
+    document.title = (list ? 'Control de costes' : PROVIDER) + ' · Detalle costes';
+    perLabel(); renderDetalle(); placeMenu(); return;
+  }
   if (ap){
     $('v-list').hidden = true; $('content').hidden = true; $('empty').hidden = true; $('actionbar').hidden = true;
     $('crumb-root').hidden = list; $('crumb-sep').style.display = list ? 'none' : '';
@@ -934,14 +1142,26 @@ document.addEventListener('click',(e)=>{
     case 'aptipo': S.apTipo=el.dataset.v; break;
     case 'apadd': toast(`Abriría el diálogo para crear un apunte en ${curP().name.toLowerCase()}.`); return;
     // Las pestañas tienen el alcance de la página: en Control de costes, todos los proveedores; dentro de un proveedor, solo ese
-    case 'detalle': toast(S.view==='list' ? 'Abriría Detalle costes de todos los proveedores.' : `Abriría Detalle costes solo de ${PROVIDER} (Épica 2).`); return;
+    case 'tabdetalle': S.tab='detalle'; S.menu=null; break;
+    case 'dctg': { const k = el.dataset.k; S.dcClosed.has(k) ? S.dcClosed.delete(k) : S.dcClosed.add(k); break; }
+    case 'dcfold': if (dcAllOpen()) dcFoldKeys().forEach(k=>S.dcClosed.add(k)); else S.dcClosed.clear(); break;
+    case 'dccols': S.menu = S.menu==='dccols'?null:'dccols'; placeMenu(); return;
+    case 'dccol': { const v = el.dataset.v; S.dcHide.has(v) ? S.dcHide.delete(v) : S.dcHide.add(v); break; }
+    case 'dcgroup': S.menu = S.menu==='dcgroup'?null:'dcgroup'; placeMenu(); return;
+    case 'setdcgroup': S.dcGroup = el.dataset.v; S.menu=null; break;
+    case 'dcxls': { const f = `<code>Detalle costes_${esc(S.view==='list'?'VELEZ':PROVIDER)}_${curP().name.toLowerCase()}.xlsx</code>`;
+      // El Excel sale siempre desplegado; en la versión B sigue a «Agrupar por»
+      toast(S.view!=='list' ? `Descargando ${f}: los contratos de ${esc(PROVIDER)} bajo su categoría, con importes como número.`
+        : dcByContract() ? `Descargando ${f}: un contrato por fila bajo su categoría, ordenados por código, con importes como número.`
+        : `Descargando ${f}: cada proveedor con sus contratos debajo, todo desplegado aunque aquí esté plegado, con importes como número.`); return; }
     case 'proyecto': toast('El cambio de proyecto no forma parte de este prototipo.'); return;
-    case 'back': location.hash = ''; return;
+    case 'back': navKeep = true; location.hash = ''; return;
     case 'contrato': e.preventDefault(); toast(`Abriría la ficha del contrato ${el.dataset.code} en una pestaña nueva (obligaciones e información del contrato).`); return;
-    case 'openprov': if (e.target.closest('input')) return; if (el.dataset.name===PROVIDER){ S.tab='proformas'; location.hash = 'proveedor'; } else { toast('En el prototipo solo se puede abrir la proforma de ' + PROVIDER + '.'); } return;
+    case 'openprov': if (e.target.closest('input')) return; if (el.dataset.name===PROVIDER){ navKeep = true; S.tab='proformas'; location.hash = S.period===8 ? 'agosto' : 'proveedor'; } else { toast('En el prototipo solo se puede abrir la proforma de ' + PROVIDER + '.'); } return;
     case 'lstate': S.lstate = el.dataset.v; if (S.lstate==='oc') S.sort = {k:'oc', dir:-1}; else if (S.sort.k==='oc') S.sort = {k:'name', dir:1}; if (el.dataset.scroll) setTimeout(()=>$('l-tools').scrollIntoView({behavior:'smooth',block:'start'}),0); break;
     case 'dlone': toast(`Descargando <code>Proforma ${esc(el.dataset.name)} · ${esc(curP().name)}.pdf</code>`); return;
     case 'dlall': toast(`Descargando ZIP con ${el.dataset.n} proformas de ${esc(curP().name.toLowerCase())}`); return;
+    case 'dcsort': { const k = /^\d+$/.test(el.dataset.k) ? Number(el.dataset.k) : el.dataset.k; S.dcSort = S.dcSort.k===k ? {k, dir:-S.dcSort.dir} : {k, dir: typeof k==='number' ? -1 : 1}; break; }
     case 'sort': { const k = el.dataset.k; S.sort = S.sort.k===k ? {k, dir:-S.sort.dir} : {k, dir: k==='name'?1:-1}; break; }
     case 'lsel': case 'lselall': return;
     case 'cerrar': toast('Cerrar periodo es un flujo aparte y no está en este prototipo.'); return;
@@ -977,10 +1197,15 @@ function showTip(el){
 $('table').addEventListener('mouseover', (e)=>{ const el = e.target.closest('.t, [data-tip]'); if (el) showTip(el); });
 $('table').addEventListener('mouseout', (e)=>{ const el = e.target.closest('.t, [data-tip]'); if (el && !el.contains(e.relatedTarget)) tip.hidden = true; });
 $('table').addEventListener('focusin', (e)=>{ const el = e.target.closest('[data-tip]'); if (el) showTip(el); });
-$('ltable').addEventListener('mouseover', (e)=>{ const el = e.target.closest('[data-tip]'); if (el) showTip(el); });
-$('ltable').addEventListener('mouseout', (e)=>{ const el = e.target.closest('[data-tip]'); if (el && !el.contains(e.relatedTarget)) tip.hidden = true; });
+$('ltable').addEventListener('mouseover', (e)=>{ const el = e.target.closest('[data-tip]') || e.target.closest('.provlink, .wt'); if (el) showTip(el); });
+$('ltable').addEventListener('mouseout', (e)=>{ const el = e.target.closest('[data-tip], .provlink, .wt'); if (el && !el.contains(e.relatedTarget)) tip.hidden = true; });
 $('ltable').addEventListener('focusin', (e)=>{ const el = e.target.closest('[data-tip]'); if (el) showTip(el); });
 $('table').addEventListener('focusout', ()=>{ tip.hidden = true; });
+$('dct').addEventListener('mouseover', (e)=>{ const el = e.target.closest('[data-tip], .lc'); if (el) showTip(el); });
+$('dct').addEventListener('mouseout', (e)=>{ const el = e.target.closest('[data-tip], .lc'); if (el && !el.contains(e.relatedTarget)) tip.hidden = true; });
+$('dct').addEventListener('focusin', (e)=>{ const el = e.target.closest('[data-tip]'); if (el) showTip(el); });
+$('dct').addEventListener('focusout', ()=>{ tip.hidden = true; });
+$('dc-scroll').addEventListener('scroll', ()=>{ tip.hidden = true; }, {passive:true});
 // La sombra va del borde de Concepto hasta el final de la tabla, solo mientras hay scroll
 function placeShadow(){
   const sc = $('tscroll'), sh = $('skshadow'), ref = document.querySelector('#table .h.sk2'), first = document.querySelector('#table > .g:nth-child(2)');
@@ -993,14 +1218,38 @@ $('tscroll').addEventListener('scroll', ()=>{ tip.hidden = true; placeShadow(); 
 addEventListener('resize', placeShadow);
 addEventListener('scroll', ()=>{ tip.hidden = true; }, {passive:true});
 
-// Rutas: # (listado) · #proveedor · #agosto (proveedor en agosto) · #abril (listado de un mes sin proformas)
+// Rutas (reunión 30/11): una URL por pantalla para mandarla suelta. La URL sigue a la pestaña y al filtro.
+const ROUTES = {
+  '':                   {view:'list', tab:'proformas'},
+  '#exceso':            {view:'list', tab:'proformas', lstate:'r'},
+  '#fuera-de-contrato': {view:'list', tab:'proformas', lstate:'oc'},
+  '#abril':             {view:'list', tab:'proformas', period:4},
+  '#apuntes':           {view:'list', tab:'apuntes'},
+  '#detalle':           {view:'list', tab:'detalle', dcVar:'a'},
+  '#detalle-agrupar':   {view:'list', tab:'detalle', dcVar:'b'},
+  '#proveedor':         {view:'prov', tab:'proformas'},
+  '#agosto':            {view:'prov', tab:'proformas', period:8},
+  '#proveedor-apuntes': {view:'prov', tab:'apuntes'},
+  '#detalle-proveedor': {view:'prov', tab:'detalle'},
+};
+function hashOf(){
+  const list = S.view==='list';
+  if (S.tab==='apuntes') return list ? '#apuntes' : '#proveedor-apuntes';
+  if (S.tab==='detalle') return list ? (S.dcVar==='b' ? '#detalle-agrupar' : '#detalle') : '#detalle-proveedor';
+  if (!list) return S.period===8 ? '#agosto' : '#proveedor';
+  return S.lstate==='r' ? '#exceso' : S.lstate==='oc' ? '#fuera-de-contrato' : S.period===4 ? '#abril' : '';
+}
+function syncHash(){ const h = hashOf(); if (h !== location.hash) history.replaceState(null, '', h || location.pathname + location.search); }
+// Al ir del listado al proveedor y volver se conservan el mes y el filtro; al abrir una URL, no
+let navKeep = false;
 function route(){
   S.menu = null;
-  const h = location.hash;
-  if (h==='#agosto'){ S.period = 8; S.view = 'prov'; }
-  else if (h==='#abril'){ S.period = 4; S.view = 'list'; }
-  else if (h==='#apuntes'){ S.view = 'list'; S.tab = 'apuntes'; }
-  else S.view = h==='#proveedor' ? 'prov' : 'list';
+  const r = ROUTES[location.hash] || ROUTES[''], keep = navKeep; navKeep = false;
+  S.view = r.view; S.tab = r.tab;
+  if (r.dcVar){ S.dcVar = r.dcVar; S.dcGroup = 'prov'; }
+  S.period = r.period || (keep ? S.period : 9);
+  if (r.view==='list') S.lstate = r.lstate || (keep ? S.lstate : 'all');
+  S.sort = S.lstate==='oc' ? {k:'oc', dir:-1} : (S.sort.k==='oc' ? {k:'name', dir:1} : S.sort);
   // El bloque fuera de contrato se muestra siempre desplegado al entrar en un proveedor
   if (S.view==='prov') S.fueraOpen = true;
   render(); scrollTo(0,0);

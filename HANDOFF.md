@@ -1,31 +1,52 @@
-# HANDOFF · Quién se ha pasado
+# HANDOFF · Control de costes, entrega a Pol
 
-Tarea 2 del Design Roadmap (Epic 3 A). PM: Pol. Estado a 30/11/2026: ronda 7 (comentario de Pol del 30/11) aplicada; pendiente de que Pol revise y valide.
+Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya está en `main`). PM: Pol. Tech lead: Oscar. Estado a 30/11/2026: aplicado lo de la reunión de traspaso del 30/11, **sin commit ni despliegue** hasta «sube».
 
 ## Dónde está
 
-- **Proto:** rama `propuesta-tarea-2` en el worktree `claude files/proforma-propuesta`, desplegada a mano con `npx vercel --prod --yes --scope cdamato`: https://proforma-propuesta.vercel.app
-  - `main` y proforma-por-contrato.vercel.app siguen como antes de la tarea 2 (tag `antes-tarea-2`).
-- **Figma:** rama de MASTER - PROCUREMENT: https://www.figma.com/design/xgqGVHd2g7hCtrHjnp7Bci/branch/he3mkO30DniVJCR2Cgr8Xi/MASTER---PROCUREMENT?node-id=747-49321
-  - Listado con estados, vistas y tarjetas: nodo 747:49321. Filas con estado: componente 4004:46159 (Sin estado · Se ha pasado · En riesgo).
-  - Casos sueltos en la banda del proveedor (2170:43573): «En riesgo» en la tarjeta de saldo, ejecución por encima del 100 %, tooltip del estado y contrato liquidado. Cada uno con título y notas de Dev Mode.
-- **Artefacto de Pol** (recorrido de 9 pasos, aprueba o pide cambios por paso): https://claude.ai/artifact/MwU92R5qG9g6PApFT5DpHM
+- **Proto:** rama `entrega-pol` en el worktree `claude files/proforma-propuesta`. Es `propuesta-tarea-2` con `tarea-3-detalle-costes` fusionada (fusión aún sin commit).
+  - Despliegue: `npx vercel --prod --yes --scope cdamato` a proforma-propuesta.vercel.app y también a detalle-costes-propuesta.vercel.app, para que los enlaces que ya tiene Pol enseñen lo mismo.
+  - `main` y proforma-por-contrato.vercel.app siguen sin las tareas 2 y 3 (tag `antes-tarea-2`).
+- **Una URL por pantalla** (la URL sigue a la pestaña y al filtro):
+  - `/` listado · `/#exceso` · `/#fuera-de-contrato` · `/#abril` (mes sin proformas)
+  - `/#apuntes` · `/#detalle` (versión A) · `/#detalle-agrupar` (versión B)
+  - `/#proveedor` · `/#agosto` · `/#proveedor-apuntes` · `/#detalle-proveedor`
+- **Figma** (sin tocar tras la reunión):
+  - Tarea 2: rama de MASTER - PROCUREMENT https://www.figma.com/design/xgqGVHd2g7hCtrHjnp7Bci/branch/he3mkO30DniVJCR2Cgr8Xi/MASTER---PROCUREMENT?node-id=747-49321
+  - Tarea 3: archivo principal, sección 4058:45556 https://www.figma.com/design/xgqGVHd2g7hCtrHjnp7Bci/MASTER---PROCUREMENT?node-id=4058-45556
+- **Artefacto de Pol** (tarea 2): https://claude.ai/artifact/MwU92R5qG9g6PApFT5DpHM
+- **Plan del traspaso** con las decisiones: https://claude.ai/artifact/DGwvHdySeKgJYGrJTNZ63w
 
 ## Decidido
 
-- Dos estados y dos colores: «Se ha pasado» (rojo, saldo < 0) y «En riesgo» (amarillo: saldo ≥ 0, pero el fuera de contrato supera el saldo). Sin naranja.
-- El margen lo fija negocio y no es un estado: el tooltip de la etiqueta dice «Dentro del margen: le quedan X €» o «Fuera del margen: X € por encima».
-- Vistas: Todos · Se han pasado · Con fuera de contrato. Son filtros: un proveedor puede salir en dos. «En riesgo» sale en «Con fuera de contrato».
-- Celda del proveedor en dos líneas: nombre, y etiqueta con los contratos por encima («1 de 4 contratos por encima»). El porqué, en el tooltip.
-- Cabecera de cuatro tarjetas: Por encima del saldo («N proveedores · Ver»), Proformado del periodo, Saldo disponible y Ejecución de contrato.
-- Ejecución de contrato: contrato en verde y fuera de contrato en amarillo. Por encima del 100 %, raya en el 100 % y el exceso rayado en rojo.
-- El fuera de contrato suma a la ejecución y resta del saldo, pero no al total contratado.
-- Contratos liquidados: se ven en la proforma con «Liquidado», pero no cuentan para el estado, las tarjetas ni el listado. No se les asignan líneas fuera de contrato.
-- Sin casillas: descarga por fila y «Descargar proformas (N)» con lo filtrado.
+### Tarea 2 · Quién se ha pasado (reunión 30/11)
+
+- «Se ha pasado» pasa a **«Exceso»** (propuesta de Oscar), con la cifra a la vista: «Exceso 223,00 €».
+- Alarmas, solo amarillo y rojo:
+  - Exceso (saldo < 0): amarillo hasta el margen de 3000 €, rojo por encima.
+  - Fuera de contrato: amarillo («En riesgo») solo si supera el saldo.
+- Filtros sin color: Todos · Exceso · Fuera de contrato. El color va en las filas. Un proveedor puede salir en dos.
+- Tarjeta «Exceso» con «N proveedores · Ver». En la ejecución, lo que pasa del 100 % también se llama «Exceso».
+- Columnas: Proveedor, Nº contratos, Total contratado, Origen proformado, **«En septiembre»** (cambia con el periodo), Saldo disponible y descarga. Pendiente validar con usuarios.
+- La tabla cabe en 1366 px: Proveedor es elástica y corta con elipsis (texto entero en el tooltip); las cifras tienen ancho fijo.
+- Descarga: icono PDF por fila (FilePdf de Phosphor), solo si hay proforma, y «Descargar proformas (N)» con lo filtrado. Sin casillas.
+- Contratos liquidados: se ven con «Liquidado», no cuentan para el estado, las tarjetas ni el listado.
+
+### Tarea 3 · Detalle costes por proveedor
+
+- Árbol categoría › proveedor › contrato, todo desplegado al entrar. Columnas fijas «Proveedor · Contrato» y «Agrupación de compra» (se puede ocultar).
+- Las cabeceras ordenan, como en el listado (reunión 30/11). Las categorías y totales no se mueven; se ordenan los proveedores dentro de la categoría y los contratos dentro del proveedor.
+- Versión B: «Agrupar por» Proveedor o Contrato. Pol prefiere la B por escalable.
+- Línea de traspaso «CD → CI» sin importes de contrato. Excel siempre desplegado.
 
 ## Pendiente
 
-- **Pol** revisa y valida en su artefacto; mira el alcance con el equipo (primera fase: la tarjeta de ejecución con el fuera de contrato).
-- **Pol con backend:** qué dato marca un contrato como liquidado, para sacarlo del cálculo.
-- **Aparte:** el saldo a 0,000 € en proveedores sin proformas es un fallo de producción, con borrador de Jira en https://claude.ai/artifact/HkHc8WTezqpSrvEyD22xp7
-- **Si se aprueba:** fusionar la rama `propuesta-tarea-2` en `main` y la rama de Figma en el archivo principal.
+- **Cata:** decir «sube» para hacer commit, desplegar en los dos dominios y mandar las URLs a Pol y Oscar.
+- **Pol:**
+  - Validar con José (y Joel si se puede) la versión A o B de Detalle costes.
+  - Validar con usuarios la columna «En septiembre» y «0 €» frente a «sin rellenar».
+- **Pol y Oscar:**
+  - Decimales: tarea aparte (3 en el back, 2 en pantalla).
+  - Excel de Detalle costes: con filas de proveedor y de contrato, sumar la columna duplica cifras.
+  - Con backend: qué dato marca un contrato como liquidado.
+- **Si se aprueba:** fusionar `entrega-pol` en `main`; en Figma, aplicar «Exceso» y las alarmas nuevas, fusionar la rama de la tarea 2 y borrar la versión descartada de Detalle costes.
