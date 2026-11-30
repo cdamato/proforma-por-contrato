@@ -1,6 +1,8 @@
 # HANDOFF · Control de costes, entrega a Pol
 
-Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya está en `main`). PM: Pol. Tech lead: Oscar. Estado a 30/11/2026: aplicado lo de la reunión de traspaso del 30/11 y desplegado en los dos dominios (commit 1678d22).
+Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya está en `main`). PM: Pol. Tech lead: Oscar. Estado a 30/11/2026: aplicado lo de la reunión de traspaso del 30/11 en proto, Figma y artefactos; desplegado en los dos dominios. Pendiente de que Pol revise y valide.
+
+Reunión de traspaso (acta y transcripción): https://app.notion.com/p/4285118e0237817fb5b0d3a1c1c23f29
 
 ## Dónde está
 
@@ -18,8 +20,13 @@ Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya est
     - Banda del proveedor: R8 «Exceso» en la fila, ejecución por encima del 100 %, «En riesgo» en la tarjeta de saldo y liquidado.
   - Tarea 3: archivo principal, sección 4058:45556 https://www.figma.com/design/xgqGVHd2g7hCtrHjnp7Bci/MASTER---PROCUREMENT?node-id=4058-45556
     - Cabecera 4058:47643 con orden (Table.ColumnHeader Button=Yes, icono ArrowsDownUp), salvo Agrupación de compra; sin migas en los listados.
-- **Artefacto de Pol** (tarea 2): https://claude.ai/artifact/MwU92R5qG9g6PApFT5DpHM
-- **Plan del traspaso** con las decisiones: https://claude.ai/artifact/DGwvHdySeKgJYGrJTNZ63w
+- **Artefactos** (un paso por cambio, con hoy y propuesta; los pasos con ● cambiaron el 30/11):
+  - Tarea 1 · Concepto legible (privado: compartir con Pol): https://claude.ai/artifact/C7AEqxjzKq8G21p1Ae4SLs
+  - Tarea 2 · Quién se ha pasado (Pol aprueba o pide cambios por paso): https://claude.ai/artifact/MwU92R5qG9g6PApFT5DpHM
+  - Tarea 3 · Detalle costes (igual): https://claude.ai/artifact/8o5ErH86F6ZXthjF4iC4Hh
+  - Plan del traspaso, con las tres decisiones del 30/11 (1A, 2A, 3B): https://claude.ai/artifact/DGwvHdySeKgJYGrJTNZ63w
+  - Las respuestas de Pol en las tareas 2 y 3 se guardan en la base de datos de cada artefacto (colección `revision`). A 30/11 no hay ninguna.
+- **Notion:** «Handover Catalina · December 2026» (https://app.notion.com/p/4215118e0237813389d2fa03515c8d77) resume las tres tareas con sus enlaces.
 
 ## Decidido
 
@@ -47,7 +54,7 @@ Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya est
 
 ## Pendiente
 
-- **Cata:** mandar las URLs a Pol y Oscar (borrador en el chat del 30/11).
+- **Cata:** compartir el artefacto de la tarea 1 con Pol y mandar el mensaje con las URLs a Pol y Oscar (borrador en el chat del 30/11).
 - **Pol:**
   - Validar con José (y Joel si se puede) la versión A o B de Detalle costes.
   - Validar con usuarios la columna «En septiembre» y «0 €» frente a «sin rellenar».
