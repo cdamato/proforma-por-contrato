@@ -54,7 +54,9 @@ Reunión de traspaso (acta y transcripción): https://app.notion.com/p/4285118e0
 
 ## Pendiente
 
-- **Cata:** compartir el artefacto de la tarea 1 con Pol y mandar el mensaje con las URLs a Pol y Oscar (borrador en el chat del 30/11).
+- **Cata, antes de irse:**
+  - Compartir con el equipo la página de traspaso de Notion y los tres artefactos (el de la tarea 1 es privado).
+  - Mandar el mensaje a Pol y el correo de traspaso al equipo (borradores en el chat del 30/11).
 - **Pol:**
   - Validar con José (y Joel si se puede) la versión A o B de Detalle costes.
   - Validar con usuarios la columna «En septiembre» y «0 €» frente a «sin rellenar».
