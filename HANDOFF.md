@@ -11,9 +11,13 @@ Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya est
   - `/` listado · `/#exceso` · `/#fuera-de-contrato` · `/#abril` (mes sin proformas)
   - `/#apuntes` · `/#detalle` (versión A) · `/#detalle-agrupar` (versión B)
   - `/#proveedor` · `/#agosto` · `/#proveedor-apuntes` · `/#detalle-proveedor`
-- **Figma** (sin tocar tras la reunión):
+- **Figma** (al día con el proto, 30/11):
   - Tarea 2: rama de MASTER - PROCUREMENT https://www.figma.com/design/xgqGVHd2g7hCtrHjnp7Bci/branch/he3mkO30DniVJCR2Cgr8Xi/MASTER---PROCUREMENT?node-id=747-49321
+    - Filas con estado: componente 4004:46159 (Sin estado · Exceso fuera del margen · Exceso dentro del margen · En riesgo), descarga con FilePdf.
+    - Listado, periodo cerrado (agosto) y mes sin proformas (abril) con la cabecera nueva; sin migas en los listados.
+    - Banda del proveedor: R8 «Exceso» en la fila, ejecución por encima del 100 %, «En riesgo» en la tarjeta de saldo y liquidado.
   - Tarea 3: archivo principal, sección 4058:45556 https://www.figma.com/design/xgqGVHd2g7hCtrHjnp7Bci/MASTER---PROCUREMENT?node-id=4058-45556
+    - Cabecera 4058:47643 con orden (Table.ColumnHeader Button=Yes, icono ArrowsDownUp), salvo Agrupación de compra; sin migas en los listados.
 - **Artefacto de Pol** (tarea 2): https://claude.ai/artifact/MwU92R5qG9g6PApFT5DpHM
 - **Plan del traspaso** con las decisiones: https://claude.ai/artifact/DGwvHdySeKgJYGrJTNZ63w
 
@@ -43,7 +47,7 @@ Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya est
 
 ## Pendiente
 
-- **Cata:** mandar las URLs a Pol y Oscar.
+- **Cata:** mandar las URLs a Pol y Oscar (borrador en el chat del 30/11).
 - **Pol:**
   - Validar con José (y Joel si se puede) la versión A o B de Detalle costes.
   - Validar con usuarios la columna «En septiembre» y «0 €» frente a «sin rellenar».
@@ -51,4 +55,4 @@ Tareas 2 y 3 del Design Roadmap en un solo proto (la 1, Concepto legible, ya est
   - Decimales: tarea aparte (3 en el back, 2 en pantalla).
   - Excel de Detalle costes: con filas de proveedor y de contrato, sumar la columna duplica cifras.
   - Con backend: qué dato marca un contrato como liquidado.
-- **Si se aprueba:** fusionar `entrega-pol` en `main`; en Figma, aplicar «Exceso» y las alarmas nuevas, fusionar la rama de la tarea 2 y borrar la versión descartada de Detalle costes.
+- **Si se aprueba:** fusionar `entrega-pol` en `main`; en Figma, fusionar la rama de la tarea 2 y borrar la versión descartada de Detalle costes.
